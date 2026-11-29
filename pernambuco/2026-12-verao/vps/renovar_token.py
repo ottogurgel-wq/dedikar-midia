@@ -9,7 +9,7 @@ def zap(t):
             urllib.request.urlopen(urllib.request.Request(f"{K['EVO_URL']}/message/sendText/{K['EVO_INSTANCIA']}",
                 data=json.dumps({'number': n.strip(), 'text': t}).encode(), headers={'apikey': K['EVO_KEY'], 'Content-Type': 'application/json'}, method='POST'), timeout=30)
         except Exception: pass
-if K.get('IG_TOKEN'):
+if K.get('IG_TOKEN') and K.get('IG_API_HOST', 'graph.instagram.com') == 'graph.instagram.com':   # token de usuário do sistema (graph.facebook.com) não expira
     try:
         with urllib.request.urlopen('https://graph.instagram.com/refresh_access_token?' + urllib.parse.urlencode({'grant_type': 'ig_refresh_token', 'access_token': K['IG_TOKEN']}), timeout=60) as r:
             novo = json.load(r)['access_token']
