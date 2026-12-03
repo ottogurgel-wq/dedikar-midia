@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programa Clientes Fundadores · Dedikar IA</title>
+<meta name="description" content="Programa Clientes Fundadores da Dedikar IA: Diagnóstico Transformação Inteligente por R$ 197 (20 vagas) e Reativa, o sistema que traz seus clientes de volta (50 vagas de fundador).">
+<meta property="og:title" content="Programa Clientes Fundadores · Dedikar IA">
+<meta property="og:description" content="Diagnóstico Transformação Inteligente e Reativa com condição de fundador. Vagas reais, contadas pelo sistema.">
+<link rel="canonical" href="https://dedikaria.com.br/fundadores/">
+<link rel="icon" href="data:image/png;base64,LOGO64">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#060f24;--panel:#0b1a38;--ink:#eaf3ff;--mute:#9db0cf;--line:#1b3260;--cyan:#16bfe3;--cyan2:#5fdcf5;--roxo:#9b8cff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.12;margin:0;text-wrap:balance}
+a{color:var(--cyan2)}
+.grad{background:linear-gradient(90deg,var(--cyan2),#3b7bff 55%,var(--roxo));-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo{display:inline-block;width:42px;height:42px;border-radius:9px;background:#fff url(data:image/png;base64,LOGO64) center/86% no-repeat;flex:none}
+#net{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.55}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0}
+.brand{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--ink)}.brand b{font:700 22px Sora,sans-serif}.brand small{display:block;color:var(--mute);font-size:12px}
+.tag{font-size:13px;font-weight:600;color:#04223a;background:var(--cyan);padding:6px 12px;border-radius:99px;white-space:nowrap}
+.mono{font:600 13px/1 ui-monospace,Menlo,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan2)}
+.hero{padding:30px 0 34px;text-align:left}
+.hero h1{font-size:clamp(34px,5.2vw,60px);margin-top:12px}
+.lead{color:var(--mute);font-size:18px;max-width:64ch;margin:18px 0 0}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding:10px 0 40px}
+.of{display:flex;flex-direction:column;gap:12px;background:rgba(11,26,56,.92);border:1px solid var(--line);border-radius:18px;padding:22px}
+.of h2{font-size:24px}.of p{margin:0;color:var(--mute)}
+.preco{font:700 36px Sora,sans-serif;color:#7fe6ff}.preco small{font:500 15px Inter,sans-serif;color:#b8d7ff;margin-left:6px}
+.vagas{display:flex;align-items:center;gap:10px;font-size:14px;color:#cfe3ff}
+.barra{flex:1;height:8px;border-radius:9px;background:#14284f;overflow:hidden}.barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),#3b7bff);transition:width .8s}
+.of .btn{margin-top:auto}
+.btn{display:grid;place-items:center;width:100%;min-height:50px;border:0;border-radius:11px;background:var(--cyan);color:#04223a;font:700 17px Inter,sans-serif;cursor:pointer;text-decoration:none}
+.btn.alt{background:transparent;border:1px solid var(--cyan);color:var(--cyan2)}
+.btn:disabled{opacity:.6}
+.sec{padding:46px 0;border-top:1px solid var(--line)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:34px;align-items:start}
+.sec h2{font-size:clamp(28px,3.4vw,40px);margin:10px 0 14px}
+.pts{list-style:none;padding:0;margin:16px 0;display:grid;gap:10px}.pts li{padding-left:28px;position:relative}.pts li::before{content:"";position:absolute;left:0;top:7px;width:14px;height:14px;border-radius:4px;background:var(--cyan)}
+.box{border:1px solid var(--cyan);border-radius:14px;padding:16px 18px;background:linear-gradient(135deg,rgba(10,31,77,.9),rgba(13,59,115,.9));margin-top:18px}
+.note{font-size:13px;color:var(--mute)}
+.form{background:rgba(11,26,56,.95);border:1px solid var(--line);border-radius:16px;padding:22px}
+.form h3{font-size:21px}.form p{color:var(--mute);font-size:14.5px;margin:6px 0 14px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;font-size:13.5px;color:var(--mute);margin-bottom:5px}
+input,select,textarea{width:100%;min-height:46px;border-radius:10px;border:1px solid var(--line);background:#071430;color:var(--ink);padding:10px 12px;font:inherit;font-size:16px}
+textarea{min-height:80px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,.btn:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.f{margin-bottom:12px}.ck{display:flex;gap:10px;font-size:13.5px;color:var(--mute);align-items:flex-start;margin:6px 0 14px}.ck input{width:20px;min-height:20px;margin-top:2px}
+.err{color:#ff8b8b;font-size:14px;min-height:20px;margin-top:8px}
+.hide{display:none}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:8px}
+.card{background:rgba(11,26,56,.9);border:1px solid var(--line);border-radius:14px;padding:18px}.card h3{font-size:17px;margin-bottom:8px}.card p{margin:0;color:var(--mute)}
+.n{font:700 14px Sora,sans-serif;color:#04223a;background:var(--cyan);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;margin-bottom:10px}
+details{border-top:1px solid var(--line);padding:14px 0}summary{cursor:pointer;font-weight:600;min-height:28px}details p{color:var(--mute);margin:8px 0 0}
+footer{border-top:1px solid var(--line);padding:22px 0 30px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--mute)}
+.esg{color:#ffb4b4;font-weight:600}
+@media(max-width:860px){.duo,.grid2,.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.g2{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="net" aria-hidden="true"></canvas>
+<div class="wrap">
+<header><a class="brand" href="https://dedikaria.com.br"><span class="logo" role="img" aria-label="Dedikar IA"></span><span><b>Dedikar <span class="grad">IA</span></b><small>Consultoria e sistemas inteligentes</small></span></a><span class="tag">Programa Clientes Fundadores</span></header>
+
+<section class="hero">
+<div class="mono">— Programa Clientes Fundadores</div>
+<h1>Menos operacional.<br><span class="grad">Mais empresa trabalhando por você.</span></h1>
+<p class="lead">A Dedikar entende a rotina da sua empresa antes de propor qualquer sistema. Para as primeiras empresas que caminharem com a gente, abrimos duas condições de fundador. As vagas abaixo são contadas pelo nosso sistema em tempo real: quando acabarem, a condição encerra.</p>
+</section>
+
+<section class="duo" aria-label="Ofertas do programa">
+<article class="of">
+<div class="mono">Consultoria</div>
+<h2>Diagnóstico Transformação Inteligente</h2>
+<p>45 minutos sobre a sua operação e um relatório com as oportunidades de automação e organização priorizadas, com o custo de cada uma.</p>
+<div class="preco">R$ 197 <small>pagamento único</small></div>
+<p class="note">Valor abatido integralmente se você fechar o projeto de implantação em até 30 dias.</p>
+<div class="vagas" data-oferta="diagnostico"><span class="txt">Carregando vagas…</span><span class="barra"><i></i></span></div>
+<a class="btn" href="#diagnostico">Quero o diagnóstico</a>
+</article>
+<article class="of">
+<div class="mono">Sistema · lançamento</div>
+<h2>Reativa: clientes de volta</h2>
+<p>Encontra na sua carteira quem está com manutenção, retorno ou contrato vencendo e conversa com cada cliente no WhatsApp, com a sua aprovação.</p>
+<div class="preco">R$ 197 <small>no 1º mês</small></div>
+<p class="note">Depois, R$ 297/mês (preço de tabela). Implantação padrão isenta. Você só paga quando a sua conta for liberada.</p>
+<div class="vagas" data-oferta="reativa"><span class="txt">Carregando vagas…</span><span class="barra"><i></i></span></div>
+<a class="btn" href="#reativa">Quero minha vaga de fundador</a>
+</article>
+</section>
+</div>
+
+<div class="wrap">
+<section class="sec" id="diagnostico">
+<div class="grid2">
+<div>
+<div class="mono">— Diagnóstico Transformação Inteligente</div>
+<h2>Você trabalha para a empresa <span class="grad">ou ela trabalha para você?</span></h2>
+<p class="lead" style="margin-top:0">Se tudo passa por você, se o relatório é montado no domingo e se a mesma pergunta chega dez vezes por dia, a sua empresa tem trabalho de sistema sendo feito na mão.</p>
+<ul class="pts">
+<li>Questionário rápido antes da conversa, para não perder tempo com o óbvio.</li>
+<li>Reunião online de 45 minutos sobre a sua rotina, vendas, atendimento e financeiro.</li>
+<li>Relatório com 3 a 5 oportunidades priorizadas, com o que muda e quanto custa cada uma.</li>
+</ul>
+<div class="box"><b>R$ 197, pagamento único por Pix.</b><div class="note" style="color:#b8d7ff">A reunião é confirmada depois do pagamento. Se você contratar o projeto de implantação em até 30 dias, os R$ 197 são abatidos integralmente.</div></div>
+</div>
+<div class="form">
+<section id="d1">
+<h3>Reserve a sua vaga</h3>
+<p>Escolha o melhor dia para a reunião. Em seguida você recebe as instruções do Pix.</p>
+<form id="fd" novalidate>
+<div class="f"><label for="d_nome">Seu nome</label><input id="d_nome" autocomplete="name"></div>
+<div class="g2"><div class="f"><label for="d_emp">Empresa</label><input id="d_emp" autocomplete="organization"></div>
+<div class="f"><label for="d_seg">Segmento</label><input id="d_seg" placeholder="Ex.: clínica, comércio, serviços"></div></div>
+<div class="g2"><div class="f"><label for="d_func">Pessoas na empresa</label><select id="d_func"><option value="">Escolha</option><option>Só eu</option><option>2 a 5</option><option>6 a 20</option><option>21 a 50</option><option>Mais de 50</option></select></div>
+<div class="f"><label for="d_whats">WhatsApp com DDD</label><input id="d_whats" inputmode="tel" autocomplete="tel" placeholder="(81) 9xxxx-xxxx"></div></div>
+<div class="f"><label for="d_email">E-mail</label><input id="d_email" type="email" autocomplete="email"></div>
+<div class="f"><label for="d_dor">O que mais toma o seu tempo hoje?</label><textarea id="d_dor" maxlength="400"></textarea></div>
+<div class="g2"><div class="f"><label for="d_dia">Dia da reunião</label><input id="d_dia" type="date"></div>
+<div class="f"><label for="d_per">Período</label><select id="d_per"><option>Manhã</option><option>Tarde</option></select></div></div>
+<div class="note" id="d_nota"></div>
+<label class="ck"><input type="checkbox" id="d_ok"> Autorizo a Dedikar IA a falar comigo por e-mail e WhatsApp sobre o diagnóstico. Posso pedir para sair quando quiser.</label>
+<button class="btn" id="d_btn">Reservar minha vaga</button>
+<div class="err" id="d_err" role="alert"></div>
+</form>
+</section>
+<section id="d2" class="hide" aria-live="polite">
+<h3>Vaga reservada, <span class="nm"></span></h3>
+<p id="d_msg" style="color:var(--ink)"></p>
+<div class="box" style="margin-top:6px"><b>Pagamento por Pix: R$ 197</b><div class="note" style="color:#b8d7ff">Chave Pix (CNPJ): <b>53.956.977/0001-43</b> · Dedikar Negócios. Envie o comprovante no WhatsApp abaixo para confirmar a reunião. A reserva fica guardada por 48 horas.</div></div>
+<p></p>
+<a class="btn" href="https://wa.me/5581994398266?text=Ol%C3%A1!%20Reservei%20o%20Diagn%C3%B3stico%20Transforma%C3%A7%C3%A3o%20Inteligente%20e%20vou%20enviar%20o%20comprovante">Enviar comprovante no WhatsApp</a>
+</section>
+</div>
+</div>
+</section>
+
+<section class="sec" id="reativa">
+<div class="grid2">
+<div>
+<div class="mono">— Reativa · por Dedikar IA</div>
+<h2>Recupere clientes. <span class="grad">Reative receitas.</span></h2>
+<p class="lead" style="margin-top:0">Para empresas que vivem de cliente que volta: climatização, oficinas mecânicas, estética, pousadas, energia solar e outros serviços. A Reativa olha a sua carteira todos os dias, encontra quem está com manutenção ou retorno vencendo, orçamento parado ou contrato para renovar, e conversa com cada cliente no WhatsApp, com a sua aprovação.</p>
+<ul class="pts">
+<li>Lembrete automático do próximo serviço, no prazo que você definir.</li>
+<li>App para o técnico concluir o serviço no celular e já agendar o próximo contato.</li>
+<li>Agente que agenda e passa para a sua equipe o que precisar de gente.</li>
+<li>Painel que separa receita confirmada de estimativa.</li>
+</ul>
+<div class="box"><b>Condição de fundador · 50 primeiras empresas</b><div class="note" style="color:#b8d7ff">R$ 197 no 1º mês; depois, R$ 297/mês (preço de tabela). Implantação padrão isenta. Você só paga quando a sua conta for liberada. O WhatsApp é contratado e pago pela sua empresa. Cancelamento sem multa.</div></div>
+</div>
+<div class="form">
+<section id="r1">
+<h3>Garanta a sua vaga de fundador</h3>
+<p>Escolha o dia da demonstração. Mostramos a Reativa funcionando com a realidade da sua empresa e você decide se entra no lançamento.</p>
+<form id="fr" novalidate>
+<div class="f"><label for="r_nome">Seu nome</label><input id="r_nome" autocomplete="name"></div>
+<div class="g2"><div class="f"><label for="r_emp">Empresa</label><input id="r_emp" autocomplete="organization"></div>
+<div class="f"><label for="r_seg">Segmento</label><select id="r_seg"><option value="">Escolha</option><option>Climatização</option><option>Oficina mecânica</option><option>Estética</option><option>Pousada ou hotel</option><option>Energia solar</option><option>Outro serviço</option></select></div></div>
+<div class="g2"><div class="f"><label for="r_func">Pessoas na empresa</label><select id="r_func"><option value="">Escolha</option><option>Só eu</option><option>2 a 5</option><option>6 a 20</option><option>21 a 50</option><option>Mais de 50</option></select></div>
+<div class="f"><label for="r_whats">WhatsApp com DDD</label><input id="r_whats" inputmode="tel" autocomplete="tel" placeholder="(81) 9xxxx-xxxx"></div></div>
+<div class="f"><label for="r_email">E-mail</label><input id="r_email" type="email" autocomplete="email"></div>
+<div class="g2"><div class="f"><label for="r_dia">Dia da demonstração</label><input id="r_dia" type="date"></div>
+<div class="f"><label for="r_per">Período</label><select id="r_per"><option>Manhã</option><option>Tarde</option></select></div></div>
+<div class="note" id="r_nota"></div>
+<label class="ck"><input type="checkbox" id="r_ok"> Autorizo a Dedikar IA a falar comigo por e-mail e WhatsApp sobre a Reativa. Posso pedir para sair quando quiser.</label>
+<button class="btn" id="r_btn">Quero minha vaga no lançamento</button>
+<div class="err" id="r_err" role="alert"></div>
+</form>
+</section>
+<section id="r2" class="hide" aria-live="polite">
+<h3>Vaga reservada, <span class="nm"></span></h3>
+<p id="r_msg" style="color:var(--ink)"></p>
+<a class="btn" href="https://wa.me/5581994398266?text=Ol%C3%A1!%20Me%20inscrevi%20no%20lan%C3%A7amento%20da%20Reativa">Falar com a Dedikar no WhatsApp</a>
+</section>
+</div>
+</div>
+<div class="cols" style="margin-top:28px">
+<div class="card"><div class="n">1</div><h3>Você sobe a sua planilha</h3><p>Clientes, aparelhos e últimos serviços. A Reativa arruma telefones, junta repetidos e mostra o que encontrou.</p></div>
+<div class="card"><div class="n">2</div><h3>Você aprova as campanhas</h3><p>Manutenção vencendo, orçamento parado, contrato acabando. Nada sai sem o seu ok, e quem pedir para sair não recebe mais.</p></div>
+<div class="card"><div class="n">3</div><h3>O agente conversa e agenda</h3><p>Usa só os preços e horários que você cadastrar. Desconto, reclamação e dúvida difícil vão para a sua equipe.</p></div>
+</div>
+</section>
+
+<section class="sec"><h2 style="font-size:28px">Perguntas frequentes</h2>
+<details><summary>As vagas são reais?</summary><p>Sim. O contador lê as reservas direto do nosso sistema. Quando as vagas acabarem, o formulário fecha e a condição de fundador encerra.</p></details>
+<details><summary>Por que o diagnóstico é pago?</summary><p>Porque é trabalho de verdade: 45 minutos olhando a sua operação e um relatório com as oportunidades priorizadas e o custo de cada uma. Se você contratar o projeto de implantação em até 30 dias, os R$ 197 são abatidos integralmente.</p></details>
+<details><summary>Quando pago a Reativa?</summary><p>Só quando a sua conta for liberada. O 1º mês sai por R$ 197; a partir do 2º, vale o preço de tabela de R$ 297/mês. Você pode cancelar sem multa.</p></details>
+<details><summary>Tem custo de mensagem na Reativa?</summary><p>No número que a sua empresa já usa, não. Se optar pelo WhatsApp oficial da Meta, a Meta cobra as mensagens direto no cartão da sua empresa; a Dedikar não revende mensagens.</p></details>
+<details><summary>Vocês garantem resultado?</summary><p>Não prometemos números. Organizamos a operação, automatizamos o que dá e mostramos no painel o que aconteceu de verdade.</p></details>
+<details><summary>Meus dados ficam protegidos?</summary><p>Cada empresa só vê os próprios dados, e você pode exportar ou excluir tudo quando quiser, como pede a LGPD.</p></details>
+</section>
+
+<footer><span class="logo" style="width:32px;height:32px" role="img" aria-label="Dedikar IA"></span><span>Desenvolvido por Dedikar Negócios · CNPJ 53.956.977/0001-43 · Todos os direitos reservados.<br>contato@dedikaria.com.br · (81) 99439-8266 · <a href="https://dedikaria.com.br">dedikaria.com.br</a></span></footer>
+</div>
+
+<script>
+{
+const API='https://otgdltjieatubbkuhpoj.supabase.co/rest/v1/rpc/';
+const KEY='sb_publishable_R9fbFwG2aZi0oSBZyJHImQ_H1B5595g'; // chave pública (publishable)
+const H={'Content-Type':'application/json','apikey':KEY};
+const q=new URLSearchParams(location.search);
+const ORIG={s:q.get('utm_source')||'site',m:q.get('utm_medium')||'pagina',c:q.get('utm_campaign')||'fundadores'};
+const DIAS=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+const $=id=>document.getElementById(id);
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const br=s=>{const p=s.split('-');return p[2]+'/'+p[1]};
+const minimo=()=>{const d=new Date();d.setHours(12,0,0,0);let c=0;while(c<2){d.setDate(d.getDate()+1);const w=d.getDay();if(w!==0&&w!==6)c++}return d};
+const ajusta=s=>{const mn=minimo();let d=s?new Date(s+'T12:00:00'):mn;if(isNaN(d)||d<mn)d=mn;while(d.getDay()===0||d.getDay()===6)d.setDate(d.getDate()+1);return iso(d)};
+const vagas={};
+function pintar(){document.querySelectorAll('.vagas').forEach(el=>{const v=vagas[el.dataset.oferta];if(!v)return;const t=el.querySelector('.txt'),b=el.querySelector('i');
+ if(!v.ativo||v.disponiveis<=0){t.innerHTML='<span class="esg">Vagas encerradas</span>';b.style.width='100%'}else{t.textContent=v.disponiveis+' de '+v.limite+' vagas disponíveis';b.style.width=Math.round(100*v.reservadas/v.limite)+'%'}});
+ [['diagnostico','fd','d_btn'],['reativa','fr','r_btn']].forEach(([o,f,bt])=>{const v=vagas[o];if(v&&(!v.ativo||v.disponiveis<=0)){$(bt).disabled=true;$(bt).textContent='Vagas encerradas'}})}
+function carregar(){fetch(API+'programa_vagas_status',{method:'POST',headers:H,body:'{}'}).then(r=>r.ok?r.json():[]).then(l=>{l.forEach(v=>vagas[v.oferta]=v);pintar()}).catch(()=>{document.querySelectorAll('.vagas .txt').forEach(t=>t.textContent='Vagas limitadas')})}
+carregar();setInterval(carregar,60000);
+function montar(p,isca,produto,pagina,okmsg){
+ const dia=$(p+'_dia'),mn=iso(minimo());dia.min=mn;dia.value=mn;
+ const nota=()=>{const v=ajusta(dia.value);if(v!==dia.value)dia.value=v;const d=new Date(v+'T12:00:00');$(p+'_nota').textContent='Datas a partir de '+br(mn)+', de segunda a sexta. Escolhido: '+DIAS[d.getDay()]+', '+br(v)+'.'};
+ dia.addEventListener('change',nota);nota();
+ const form=$(p==='d'?'fd':'fr'),btn=$(p+'_btn'),rot=btn.textContent;
+ form.addEventListener('submit',ev=>{ev.preventDefault();const err=$(p+'_err');err.textContent='';
+  const nome=$(p+'_nome').value.trim(),email=$(p+'_email').value.trim().toLowerCase(),empresa=$(p+'_emp').value.trim(),seg=$(p+'_seg').value.trim();let tel=$(p+'_whats').value.replace(/\D/g,'');
+  if(nome.length<2)return err.textContent='Escreva o seu nome.';
+  if(empresa.length<2)return err.textContent='Diga o nome da empresa.';
+  if(!seg)return err.textContent='Informe o segmento da empresa.';
+  if(!$(p+'_func').value)return err.textContent='Diga quantas pessoas trabalham na empresa.';
+  if(tel.length<10||tel.length>13)return err.textContent='Coloque o WhatsApp com DDD.';
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return err.textContent='Confira o e-mail.';
+  if(!$(p+'_ok').checked)return err.textContent='Marque a autorização para falarmos com você.';
+  if(tel.length<=11)tel='55'+tel;
+  btn.disabled=true;btn.textContent='Enviando...';
+  const extra={empresa,segmento:seg,funcionarios:$(p+'_func').value,data_contato:ajusta(dia.value),periodo:$(p+'_per').value,produto_interesse:produto,utm_source:ORIG.s,utm_medium:ORIG.m,utm_campaign:ORIG.c,pagina};
+  if(p==='d')extra.dor=$('d_dor').value.trim().slice(0,400);
+  fetch(API+'instagram_registrar_lead',{method:'POST',headers:H,body:JSON.stringify({p_nome:nome,p_telefone:'+'+tel,p_email:email,p_isca:isca,p_extra:extra})})
+  .then(r=>{if(!r.ok)return r.text().then(t=>{throw new Error(t)});
+   $(p+'1').classList.add('hide');$(p+'2').classList.remove('hide');$(p+'2').querySelector('.nm').textContent=nome.split(/\s+/)[0]+'.';
+   const v=dia.value,d=new Date(v+'T12:00:00');$(p+'_msg').textContent=okmsg(DIAS[d.getDay()]+', '+br(v),$(p+'_per').value.toLowerCase());carregar()})
+  .catch(e=>{const t=String(e&&e.message||'');if(/esgotad/.test(t)){err.textContent='As vagas acabaram de encerrar. Chame no WhatsApp (81) 99439-8266 para entrar na lista de espera.';carregar()}
+   else if(/email/.test(t))err.textContent='Confira o e-mail.';else if(/telefone/.test(t))err.textContent='Confira o WhatsApp com DDD.';else if(/limite/.test(t))err.textContent='Muitas inscrições agora. Tente de novo em alguns minutos ou chame no WhatsApp (81) 99439-8266.';else err.textContent='Não consegui enviar agora. Tente de novo ou chame no WhatsApp (81) 99439-8266.'})
+  .finally(()=>{if(!btn.textContent.startsWith('Vagas')){btn.disabled=false;btn.textContent=rot}})});
+}
+montar('d','FUNDADOR','Diagnóstico Transformação Inteligente (R$ 197)','fundadores-diagnostico',(q,per)=>'Reservamos a sua reunião para '+q+', pela '+per+'. Assim que o Pix for confirmado, o convite com o link do Google Meet chega no seu e-mail.');
+montar('r','REATIVA','Reativa','fundadores-reativa',(q,per)=>'Em alguns minutos chega no seu e-mail o convite da demonstração para '+q+', pela '+per+', com o link do Google Meet. É só clicar em "Sim" no convite.');
+const cv=$('net'),cx=cv.getContext('2d');let P=[],mx=-999,my=-999;
+const size=()=>{const r=devicePixelRatio;cv.width=innerWidth*r;cv.height=innerHeight*r;P=Array.from({length:Math.min(70,Math.floor(innerWidth/18))},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25}))};
+size();addEventListener('resize',size);addEventListener('pointermove',e=>{mx=e.clientX*devicePixelRatio;my=e.clientY*devicePixelRatio});
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const frame=()=>{const d=devicePixelRatio,L=120*d;cx.clearRect(0,0,cv.width,cv.height);for(const p of P){if(!still){p.x+=p.vx*d;p.y+=p.vy*d;if(p.x<0||p.x>cv.width)p.vx*=-1;if(p.y<0||p.y>cv.height)p.vy*=-1;const dx=mx-p.x,dy=my-p.y;if(Math.hypot(dx,dy)<160*d){p.x+=dx*.004;p.y+=dy*.004}}cx.fillStyle='rgba(22,191,227,.55)';cx.beginPath();cx.arc(p.x,p.y,1.6*d,0,7);cx.fill()}
+for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const a=P[i],b=P[j],q2=Math.hypot(a.x-b.x,a.y-b.y);if(q2<L){cx.strokeStyle=`rgba(22,191,227,${.18*(1-q2/L)})`;cx.lineWidth=d;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}}if(!still)requestAnimationFrame(frame)};frame();
+}
+</script>
+</body>
+</html>
