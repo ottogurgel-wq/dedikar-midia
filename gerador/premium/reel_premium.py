@@ -41,6 +41,8 @@ i.g{font-style:italic;background:linear-gradient(100deg,#38d9ec 0%,#7aa2ff 25%,#
 .nota{font:500 22px 'JetBrains Mono';color:#6b7386;letter-spacing:1px;margin-top:18px}
 #fl{position:absolute;inset:0;background:#fff;opacity:0;z-index:9;pointer-events:none}
 """
+TOPO_DK='''<div class=brand><div class=tile><img src="logo.png"></div>Dedikar <b>IA</b></div>
+<div class=live><u class=pulse></u>REATIVA AO VIVO · 17/12</div>'''
 JS_BASE=r"""
 const ease=v=>1-Math.pow(1-Math.min(1,Math.max(0,v)),3);
 const eio=v=>{v=Math.min(1,Math.max(0,v));return v<.5?4*v*v*v:1-Math.pow(-2*v+2,3)/2};
@@ -100,7 +102,7 @@ function drawBg(t){cx.clearRect(0,0,1080,1920);
   const gs=[[900+Math.cos(t*.3)*80,330+Math.sin(t*.25)*60,620,'56,217,236',.16],[120+Math.sin(t*.2)*70,1500+Math.cos(t*.3)*80,700,'180,140,255',.16],[700,1100+Math.sin(t*.4)*90,520,'224,140,255',.07]];
   for(const [x,y,r,c,o] of gs){const gr=cx.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,`rgba(${c},${o})`);gr.addColorStop(1,`rgba(${c},0)`);cx.fillStyle=gr;cx.fillRect(0,0,1080,1920)}}
 """
-def html(cenas,W,dur,extra_css='',js=''):
+def html(cenas,W,dur,extra_css='',js='',topo=None):
     G=[];cur=[]
     for w in W:
         cur.append(w)
@@ -111,8 +113,7 @@ def html(cenas,W,dur,extra_css='',js=''):
     sc=''.join(f'<div class=sc id=s{i}><div class=in>{c["html"]}</div></div>' for i,c in enumerate(cenas))
     return f"""<!doctype html><html><head><meta charset=utf-8><style>{CSS}{extra_css}</style></head><body>
 <canvas id=bg></canvas><div class=grid></div>
-<div class=brand><div class=tile><img src="logo.png"></div>Dedikar <b>IA</b></div>
-<div class=live><u class=pulse></u>REATIVA AO VIVO · 17/12</div>
+{topo if topo is not None else TOPO_DK}
 {sc}<div id=cap class=cap></div><div id=fl></div>
 <script>const TS={json.dumps(TS)};const TR={json.dumps(TR)};const G={json.dumps(G,ensure_ascii=False)};const FIM={cenas[-1]['t']};{JS_BASE}</script><script>{js}</script></body></html>"""
 async def frames(h,dur,fr,so=None):
@@ -123,7 +124,7 @@ async def frames(h,dur,fr,so=None):
         for i in idx:
             await pg.evaluate(f'setT({i/FPS})');await pg.screenshot(path=str(fr/f'{i:05d}.jpg'),type='jpeg',quality=92)
         await b.close()
-def fazer(nome,voz,cenas_def,ev_extra=(),trilha=None,trilha_vol=.16,fim_extra=3.2,extra_css='',js='',previa=None,troca={}):
+def fazer(nome,voz,cenas_def,ev_extra=(),trilha=None,trilha_vol=.16,fim_extra=3.2,extra_css='',js='',previa=None,troca={},topo=None):
     W=palavras(M/f'{voz}.json')
     for w in W: w['w']=troca.get(w['w'],w['w'])
     mp3=str(M/f'{voz}.mp3')
@@ -133,7 +134,7 @@ def fazer(nome,voz,cenas_def,ev_extra=(),trilha=None,trilha_vol=.16,fim_extra=3.
         t=c['t'] if isinstance(c['t'],(int,float)) else achar(W,c['t'])-0.2
         cenas.append({**c,'t':max(0,t)})
     dur=adur+fim_extra
-    h=html(cenas,W,dur,extra_css,js)
+    h=html(cenas,W,dur,extra_css,js,topo)
     if previa is not None:
         fr=R/'_prev'; shutil.rmtree(fr,ignore_errors=True); fr.mkdir()
         tt=[cenas[k]['t']+dt for k,dt in previa]
