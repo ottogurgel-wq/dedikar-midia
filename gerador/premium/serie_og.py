@@ -36,7 +36,7 @@ def ep(n, voz, rotulo, titulo, visual, ops, previa=False):
     s1=tAgora-0.25; s2=tQ-0.3
     TOPO=f'<div class=ogb>OTTO GURGEL<small>GESTÃO · VENDAS · LIDERANÇA</small></div><div class=ser>O QUE VOCÊ FARIA? · EP. {n:02d}</div>'
     S0=f'<div class=k>[ {rotulo} ]</div><div class="h md" data-d=.1>{titulo}</div><div style="margin-top:56px" data-d=.5 data-m=up>{visual}</div>'
-    cards=''.join(f'<div class="op{" gb" if i==2 else ""}" data-d={t-s1-.1:.2f} data-m=right><span class="n n{i+1}">{i+1}</span><b>{o}</b></div>' for i,(o,t) in enumerate(zip(ops,[t1,t2,t3])))
+    cards=''.join(f'<div class="op" data-d={t-s1-.1:.2f} data-m=right><span class="n n{i+1}">{i+1}</span><b>{o}</b></div>' for i,(o,t) in enumerate(zip(ops,[t1,t2,t3])))
     S1=f'<div class=h data-d=.1>E agora? <i class=g>3 caminhos.</i></div><div style="margin-top:70px">{cards}</div>'
     S2=f'''<div class=k>[ Sua vez ]</div><div class=h data-d=.1>O que <i class=g>você</i> faria?</div>
 <div class=chips data-d=.8 data-m=pop><span class=n1>1</span><span class=n2>2</span><span class=n3>3</span></div>
@@ -48,11 +48,11 @@ def ep(n, voz, rotulo, titulo, visual, ops, previa=False):
     nome=f'OG_OQVF_{n:02d}'
     if previa: return fazer(nome,voz,C,previa=[(0,2.6),(1,(t3-s1)+1.0),(2,3.0)],**kw)
     return fazer(nome,voz,C,ev_extra=EV,trilha=TRILHA,trilha_vol=.13,**kw)
-def resp(n, voz, passos, erro_titulo, erros, previa=False):
+def resp(n, voz, passos, erro_titulo, erros, escolha=3, previa=False):
     t1,t2,t3,tE=tempos(voz,['primeiro','segundo','terceiro','erro'])
     s1=t1-0.25; s2=tE-0.6
     TOPO=f'<div class=ogb>OTTO GURGEL<small>GESTÃO · VENDAS · LIDERANÇA</small></div><div class=ser>RESPOSTA · EP. {n:02d}</div>'
-    S0=f'''<div class="k" style="color:#3ddc97">[ Resposta do ep. {n:02d} ]</div><div class=h data-d=.1>Eu ficaria com o <span style="color:#3ddc97">3</span>. <i class=g>Com método.</i></div>
+    S0=f'''<div class="k" style="color:#3ddc97">[ Resposta do ep. {n:02d} ]</div><div class=h data-d=.1>Eu ficaria com o <span style="color:{['#ffb547','#ff7a6b','#3ddc97'][escolha-1]}">{escolha}</span>. <i class=g>Com método.</i></div>
 <div style="display:flex;justify-content:center;margin-top:60px" data-d=.4 data-m=up>{otto(f"r0e{n}","sorriso","explica",560)}</div>'''
     sq=''.join(f'<div class="st{" gb" if i==2 else ""}" data-d={t-s1:.2f} data-m=right><span class="n n{i+1}" style="width:84px;height:84px;border-radius:22px;display:flex;align-items:center;justify-content:center;font:800 50px Poppins;color:#020a2c;flex-shrink:0">{i+1}</span><div><span class=k2>{k}</span><b>{b}</b><small>{sm}</small></div></div>' for i,((k,b,sm),t) in enumerate(zip(passos,[t1,t2,t3])))
     S1=f'<div class=k>[ O método em 3 passos ]</div>{sq}'
@@ -82,15 +82,16 @@ V_EP6='''<div class="wa2 cm"><div class=u><u></u><div>cliente_insatisfeito<small
 <div class=st2 data-d=.6>★★☆☆☆</div><p data-d=1.0>"Pedi orçamento e levaram 3 dias pra responder. Depois ninguém retornou." 😤</p>
 <div style="display:flex;gap:14px;margin-top:22px" data-d=1.8 data-m=pop><span class="tag t-co">❤ 27 CURTIDAS</span><span class="tag t-am">12 RESPOSTAS</span></div></div>'''
 EPS={
- 2:dict(ep=('voz/2026-og-oqvf-ep02','Situação real · financeiro','Seu maior cliente está <i class=g>60 dias atrasado</i> e pede mais um pedido.',V_EP2,['Entrega normal: é o seu maior cliente','Bloqueia tudo até ele pagar','Liga, negocia o atraso e condiciona o novo pedido']),
-        resp=('voz/2026-og-oqvf-ep02-resposta',[('LIGUE VOCÊ','Ligue e entenda a causa do atraso','O dono liga, não o financeiro.'),('FORMALIZE','Acordo por escrito, com parcelas e datas','Combinado de boca some.'),('CONDICIONE','O novo pedido sai com condição','À vista, ou parcela do acordo em dia.')],'Ficar <i class=g>calado.</i>',['Medo de perder','Atraso vira hábito'])),
- 3:dict(ep=('voz/2026-og-oqvf-ep03','Situação real · metas','Dia 20. A meta do mês <i class=g>já furou.</i>',V_EP3,['Reunião de cobrança com todo mundo','Aceita e foca no mês que vem','Olha o funil de cada vendedor e faz um plano de 10 dias']),
-        resp=('voz/2026-og-oqvf-ep03-resposta',[('SEPARE','O que ainda dá para fechar','As propostas abertas deste mês.'),('PERSONALIZE','Um plano por vendedor','Três ações claras para cada um.'),('ACOMPANHE','15 minutos por dia','Até o último dia do mês.')],'Cobrar <i class=g>todo mundo igual.</i>',['Bronca geral','Mudar a meta'])),
- 4:dict(ep=('voz/2026-og-oqvf-ep04','Situação real · time comercial','Dois vendedores brigaram pelo <i class=g>mesmo cliente.</i>',V_EP4,['A venda é de quem fechou','Divide a comissão no meio','Escuta os dois e cria a regra da carteira']),
-        resp=('voz/2026-og-oqvf-ep04-resposta',[('DECIDA O CASO','Use o que já estava combinado','Se nada estava, divida só desta vez.'),('ESCREVA A REGRA','Quem cadastrou primeiro e por quanto tempo','O cliente tem dono, com prazo.'),('COMUNIQUE','Para o time todo, no mesmo dia','Regra que ninguém sabe não vale.')],'Decidir <i class=g>por afinidade.</i>',['Quem você gosta mais','Sem regra escrita'])),
- 5:dict(ep=('voz/2026-og-oqvf-ep05','Situação real · gestão de pessoas','O funcionário mais antigo <i class=g>trava as mudanças.</i>',V_EP5,['Desliga: a empresa precisa andar','Deixa como está: ele é de confiança','Conversa franca, com prazo e apoio']),
-        resp=('voz/2026-og-oqvf-ep05-resposta',[('FATO E IMPACTO','Fale do fato, não da pessoa','Sem ataque, com exemplo concreto.'),('COMBINE','O que muda e em quanto tempo','E ofereça treinamento.'),('ACOMPANHE','De perto, com datas','Se não mudar, decisão com respeito.')],'Empurrar <i class=g>por gratidão.</i>',['Deixar para depois','O time paga a conta'])),
- 6:dict(ep=('voz/2026-og-oqvf-ep06','Situação real · reputação','Um cliente reclamou nas redes. <i class=g>Em parte, com razão.</i>',V_EP6,['Apaga ou ignora','Responde se defendendo','Responde em público, curto, e resolve no privado'])),
+ 2:dict(ep=('voz/2026-og-oqvf-ep02-v2','Situação real · financeiro','Seu maior cliente está <i class=g>60 dias atrasado</i> e pede mais um pedido.',V_EP2,['Liga, negocia o atraso e condiciona o novo pedido','Entrega normal: é o seu maior cliente','Bloqueia tudo até ele pagar']),
+        resp=('voz/2026-og-oqvf-ep02-resposta-v2',[('LIGUE VOCÊ','Ligue e entenda a causa do atraso','O dono liga, não o financeiro.'),('FORMALIZE','Acordo por escrito, com parcelas e datas','Combinado de boca some.'),('CONDICIONE','O novo pedido sai com condição','À vista, ou parcela do acordo em dia.')],'Ficar <i class=g>calado.</i>',['Medo de perder','Atraso vira hábito'],1)),
+ 3:dict(ep=('voz/2026-og-oqvf-ep03-v2','Situação real · metas','Dia 20. A meta do mês <i class=g>já furou.</i>',V_EP3,['Reunião de cobrança com todo mundo','Olha o funil de cada vendedor e faz um plano de 10 dias','Aceita e foca no mês que vem']),
+        resp=('voz/2026-og-oqvf-ep03-resposta-v2',[('SEPARE','O que ainda dá para fechar','As propostas abertas deste mês.'),('PERSONALIZE','Um plano por vendedor','Três ações claras para cada um.'),('ACOMPANHE','15 minutos por dia','Até o último dia do mês.')],'Cobrar <i class=g>todo mundo igual.</i>',['Bronca geral','Mudar a meta'],2)),
+ 4:dict(ep=('voz/2026-og-oqvf-ep04-v2','Situação real · time comercial','Dois vendedores brigaram pelo <i class=g>mesmo cliente.</i>',V_EP4,['Escuta os dois e cria a regra da carteira','A venda é de quem fechou','Divide a comissão no meio']),
+        resp=('voz/2026-og-oqvf-ep04-resposta-v2',[('DECIDA O CASO','Use o que já estava combinado','Se nada estava, divida só desta vez.'),('ESCREVA A REGRA','Quem cadastrou primeiro e por quanto tempo','O cliente tem dono, com prazo.'),('COMUNIQUE','Para o time todo, no mesmo dia','Regra que ninguém sabe não vale.')],'Decidir <i class=g>por afinidade.</i>',['Quem você gosta mais','Sem regra escrita'],1)),
+ 5:dict(ep=('voz/2026-og-oqvf-ep05-v2','Situação real · gestão de pessoas','O funcionário mais antigo <i class=g>trava as mudanças.</i>',V_EP5,['Desliga: a empresa precisa andar','Conversa franca, com prazo e apoio','Deixa como está: ele é de confiança']),
+        resp=('voz/2026-og-oqvf-ep05-resposta-v2',[('FATO E IMPACTO','Fale do fato, não da pessoa','Sem ataque, com exemplo concreto.'),('COMBINE','O que muda e em quanto tempo','E ofereça treinamento.'),('ACOMPANHE','De perto, com datas','Se não mudar, decisão com respeito.')],'Empurrar <i class=g>por gratidão.</i>',['Deixar para depois','O time paga a conta'],2)),
+ 6:dict(ep=('voz/2026-og-oqvf-ep06','Situação real · reputação','Um cliente reclamou nas redes. <i class=g>Em parte, com razão.</i>',V_EP6,['Apaga ou ignora','Responde se defendendo','Responde em público, curto, e resolve no privado']),
+        resp=('voz/2026-og-oqvf-ep06-resposta',[('RESPONDA','Em público, no mesmo dia','Curto: agradeça e reconheça o que falhou.'),('LEVE PRO PRIVADO','Resolva de verdade','Telefone ou direct, com nome e prazo.'),('FECHE O CICLO','Volte no comentário','Conte o que mudou depois de resolver.')],'Apagar ou <i class=g>brigar.</i>',['Apagar','Brigar em público'],3)),
 }
 if __name__=='__main__':
     modo=sys.argv[1]; alvos=sys.argv[2:]

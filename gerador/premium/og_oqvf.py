@@ -24,9 +24,16 @@ i.g{background:linear-gradient(100deg,#4fc3f7 0%,#2f8cff 35%,#8fb8ff 65%,#4fc3f7
 .card2 b{font:700 44px/1.25 'Poppins'}
 """
 TOPO='<div class=ogb>OTTO GURGEL<small>GESTÃO · VENDAS · LIDERANÇA</small></div><div class=ser>O QUE VOCÊ FARIA? · EP. 01</div>'
-JS="""function drawBg(t){cx.clearRect(0,0,1080,1920);
- const gs=[[880+Math.cos(t*.3)*80,320+Math.sin(t*.25)*60,700,'10,58,168',.55],[140+Math.sin(t*.2)*70,1560+Math.cos(t*.3)*80,760,'6,48,126',.55],[620,1000+Math.sin(t*.4)*90,520,'79,195,247',.10]];
- for(const [x,y,r,c,o] of gs){const gr=cx.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,`rgba(${c},${o})`);gr.addColorStop(1,`rgba(${c},0)`);cx.fillStyle=gr;cx.fillRect(0,0,1080,1920)}}
+JS="""const PTS=[];{let sd=7;const r=()=>{sd=(sd*9301+49297)%233280;return sd/233280};for(let i=0;i<78;i++)PTS.push([r()*1080,r()*1920,(r()-.5)*38,(r()-.5)*38,1.6+r()*2.6,r()*6.28])}
+function drawBg(t){cx.clearRect(0,0,1080,1920);
+ const gs=[[880+Math.cos(t*.3)*80,320+Math.sin(t*.25)*60,760,'10,58,168',.6],[140+Math.sin(t*.2)*70,1560+Math.cos(t*.3)*80,820,'6,48,126',.6],[620,1000+Math.sin(t*.4)*90,560,'79,195,247',.12]];
+ for(const [x,y,r,c,o] of gs){const gr=cx.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,`rgba(${c},${o})`);gr.addColorStop(1,`rgba(${c},0)`);cx.fillStyle=gr;cx.fillRect(0,0,1080,1920)}
+ const P=PTS.map(([x,y,vx,vy,rr,ph])=>[((x+vx*t)%1080+1080)%1080,((y+vy*t)%1920+1920)%1920,rr,ph]);
+ cx.lineWidth=1.2;
+ for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const dx=P[i][0]-P[j][0],dy=P[i][1]-P[j][1],d=Math.hypot(dx,dy);if(d<190){cx.strokeStyle=`rgba(120,180,255,${(1-d/190)*.42})`;cx.beginPath();cx.moveTo(P[i][0],P[i][1]);cx.lineTo(P[j][0],P[j][1]);cx.stroke()}}
+ cx.shadowColor='#4fa8ff';cx.shadowBlur=12;
+ for(const [x,y,rr,ph] of P){cx.fillStyle=`rgba(150,205,255,${.55+.35*Math.sin(t*2+ph)})`;cx.beginPath();cx.arc(x,y,rr,0,7);cx.fill()}
+ cx.shadowBlur=0}
 function anim(t){
  document.querySelectorAll('.gb').forEach(el=>{const ang=(t*140)%360;el.style.background=`linear-gradient(#081a52,#081a52) padding-box,conic-gradient(from ${ang}deg,#4fc3f7,#2f8cff,#8fb8ff,#ffb547,#4fc3f7) border-box`});
  const r=document.getElementById('s0rafa');if(r)r.style.transform=`translateY(${Math.sin(t*2.2)*6}px)`;
@@ -43,7 +50,7 @@ S1=f"""<div style="display:flex;align-items:center;gap:30px"><div data-d=.0 data
 <div style="margin-top:70px">
 <div class=op data-d=2.2 data-m=right><span class="n n1">1</span><b>Dá o aumento na hora, para não perder</b></div>
 <div class=op data-d=4.5 data-m=right><span class="n n2">2</span><b>Diz não: regra é regra</b></div>
-<div class="op gb" data-d=7.1 data-m=right><span class="n n3">3</span><b>Pede 2 dias e marca uma conversa de verdade</b></div></div>"""
+<div class="op" data-d=7.1 data-m=right><span class="n n3">3</span><b>Pede 2 dias e marca uma conversa de verdade</b></div></div>"""
 S2=f"""<div class=k>[ Sua vez ]</div>
 <div class=h data-d=.1>O que <i class=g>você</i> faria?</div>
 <div class=chips data-d=.8 data-m=pop><span class=n1>1</span><span class=n2>2</span><span class=n3>3</span></div>
