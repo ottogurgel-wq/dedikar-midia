@@ -97,3 +97,15 @@ def rafa(p, expr='firme', w=500):
 <ellipse cx="180" cy="316" rx="28" ry="16" fill="#ff8a7a" opacity=".35"/><ellipse cx="360" cy="316" rx="28" ry="16" fill="#ff8a7a" opacity=".35"/>
 {boca}
 </g></g></svg>'''
+
+def pessoa(p, expr='firme', w=500, polo=('#ff9f6b', '#e06a45'), cabelo=('#4a3326', '#2a1b13'), bigode=False):
+    """Variação do Rafa com outra roupa/cabelo (elenco: Bia, Seu Antônio...)."""
+    s = rafa(p, expr, w)
+    gid, cid = f'{p}polo', f'{p}cab'
+    extra = (f'<linearGradient id="{gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{polo[0]}"/><stop offset="1" stop-color="{polo[1]}"/></linearGradient>'
+             f'<linearGradient id="{cid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{cabelo[0]}"/><stop offset="1" stop-color="{cabelo[1]}"/></linearGradient>')
+    s = s.replace('</defs>', extra + '</defs>', 1).replace('url(#opolo)', f'url(#{gid})').replace('url(#ocabv)', f'url(#{cid})')
+    if bigode:
+        s = s.replace('<ellipse cx="270" cy="296" rx="17" ry="13" fill="#e3966c"/>',
+                      '<ellipse cx="270" cy="296" rx="17" ry="13" fill="#e3966c"/><path d="M226 322 q44 -22 88 0 q-8 12 -44 8 q-36 4 -44 -8 z" fill="' + cabelo[0] + '"/>')
+    return s

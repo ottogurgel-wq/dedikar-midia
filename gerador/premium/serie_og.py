@@ -1,0 +1,100 @@
+"""Gerador da série 'O que você faria?' (@ottogurgel.ofc): episódio e resposta a partir de dados."""
+import sys, json
+from reel_premium import fazer
+from reel_narrado import palavras
+from personagens_og import otto, rafa, pessoa
+from og_oqvf import OG_CSS, JS, TRILHA
+from og_oqvf_resp01 import CSS2
+M='/home/claude/dedikar-midia/'
+CSS3=CSS2+"""
+.wa2{border-radius:30px;overflow:hidden;background:#0b1430;border:1px solid rgba(143,184,255,.25);box-shadow:0 30px 90px rgba(0,0,0,.5)}
+.wa2 .whd{display:flex;align-items:center;gap:18px;padding:22px 26px;background:#0f1e4a;font:700 30px 'Poppins'}
+.wa2 .whd u{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#8fb8ff,#2f8cff);display:block}
+.wa2 .whd small{display:block;font:500 22px 'Poppins';color:#8fb8ff}
+.wa2 .bd{padding:30px 26px;display:flex;flex-direction:column;gap:18px}
+.msg{align-self:flex-start;background:#1c2a55;border-radius:24px 24px 24px 6px;padding:20px 24px;font:600 36px/1.3 'Poppins'}
+.tag{align-self:flex-start;font:700 22px 'JetBrains Mono';letter-spacing:2px;padding:12px 16px;border-radius:12px}
+.t-co{background:rgba(255,122,107,.14);border:1px solid rgba(255,122,107,.6);color:#ff9d92}
+.t-am{background:rgba(255,181,71,.14);border:1px solid rgba(255,181,71,.6);color:#ffc976}
+.metr{padding:34px}.metr .l{font:700 22px 'JetBrains Mono';letter-spacing:3px;color:#8fb8ff}
+.metr .bar{height:30px;border-radius:16px;background:rgba(255,255,255,.08);margin:18px 0;overflow:hidden}.metr .fi{height:100%;border-radius:16px;background:linear-gradient(90deg,#ffb547,#ff7a6b)}
+.metr .big{font:800 120px/1 'Poppins';color:#ffb547}
+.duo{display:flex;justify-content:space-around;align-items:flex-end;margin-top:40px}
+.bub2{background:#fff;color:#0b1430;border-radius:26px;padding:20px 24px;font:700 36px/1.2 'Poppins';box-shadow:0 14px 40px rgba(0,0,0,.4);margin-bottom:12px;text-align:center}
+.cm{padding:28px}.cm .u{display:flex;gap:16px;align-items:center;font:700 30px 'Poppins'}.cm .u u{width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,#ff9f6b,#e06a45);display:block}
+.cm p{font:500 36px/1.35 'Poppins';margin:18px 0 0;color:#e6ecff}.cm .st2{color:#ffb547;font-size:34px;letter-spacing:4px;margin-top:10px}
+"""
+def tempos(voz, palavras_alvo):
+    W=palavras(M+voz+'.json'); out=[]; i0=0
+    for alvo in palavras_alvo:
+        for i in range(i0,len(W)):
+            if W[i]['w'].lower().strip(':,.?!').startswith(alvo.lower()):
+                out.append(W[i]['s']); i0=i+1; break
+    return out
+def ep(n, voz, rotulo, titulo, visual, ops, previa=False):
+    tAgora,t1,t2,t3,tQ=tempos(voz,['agora','um','dois','três','que'])
+    s1=tAgora-0.25; s2=tQ-0.3
+    TOPO=f'<div class=ogb>OTTO GURGEL<small>GESTÃO · VENDAS · LIDERANÇA</small></div><div class=ser>O QUE VOCÊ FARIA? · EP. {n:02d}</div>'
+    S0=f'<div class=k>[ {rotulo} ]</div><div class="h md" data-d=.1>{titulo}</div><div style="margin-top:56px" data-d=.5 data-m=up>{visual}</div>'
+    cards=''.join(f'<div class="op{" gb" if i==2 else ""}" data-d={t-s1-.1:.2f} data-m=right><span class="n n{i+1}">{i+1}</span><b>{o}</b></div>' for i,(o,t) in enumerate(zip(ops,[t1,t2,t3])))
+    S1=f'<div class=h data-d=.1>E agora? <i class=g>3 caminhos.</i></div><div style="margin-top:70px">{cards}</div>'
+    S2=f'''<div class=k>[ Sua vez ]</div><div class=h data-d=.1>O que <i class=g>você</i> faria?</div>
+<div class=chips data-d=.8 data-m=pop><span class=n1>1</span><span class=n2>2</span><span class=n3>3</span></div>
+<div style="display:flex;align-items:flex-end;gap:10px;margin-top:40px"><div data-d=.4 data-m=up>{otto(f"s2e{n}","sorriso","explica",520)}</div>
+<div class="gb card2" style="flex:1;margin-bottom:60px" data-d=2.2 data-m=pop><div class=k style="margin-bottom:14px">Amanhã</div><b>Eu conto o que eu faria.</b></div></div>'''
+    C=[dict(t=0,html=S0,tr='fade'),dict(t=s1,html=S1,tr=['push','wipe','zoom'][n%3],sfx='entrada_glitch'),dict(t=s2,html=S2,tr=['iris','flip','push'][n%3],sfx='entrada_reveal')]
+    EV=[(0,'impacto_titulo',.2,.4)]+[(1,'pop_card',t-s1-.1,.45) for t in (t1,t2,t3)]+[(2,'contador',.8,.3),(2,'chime_cta',2.2,.5)]
+    kw=dict(extra_css=CSS3,js=JS,topo=TOPO,fim_extra=2.6)
+    nome=f'OG_OQVF_{n:02d}'
+    if previa: return fazer(nome,voz,C,previa=[(0,2.6),(1,(t3-s1)+1.0),(2,3.0)],**kw)
+    return fazer(nome,voz,C,ev_extra=EV,trilha=TRILHA,trilha_vol=.13,**kw)
+def resp(n, voz, passos, erro_titulo, erros, previa=False):
+    t1,t2,t3,tE=tempos(voz,['primeiro','segundo','terceiro','erro'])
+    s1=t1-0.25; s2=tE-0.6
+    TOPO=f'<div class=ogb>OTTO GURGEL<small>GESTÃO · VENDAS · LIDERANÇA</small></div><div class=ser>RESPOSTA · EP. {n:02d}</div>'
+    S0=f'''<div class="k" style="color:#3ddc97">[ Resposta do ep. {n:02d} ]</div><div class=h data-d=.1>Eu ficaria com o <span style="color:#3ddc97">3</span>. <i class=g>Com método.</i></div>
+<div style="display:flex;justify-content:center;margin-top:60px" data-d=.4 data-m=up>{otto(f"r0e{n}","sorriso","explica",560)}</div>'''
+    sq=''.join(f'<div class="st{" gb" if i==2 else ""}" data-d={t-s1:.2f} data-m=right><span class="n n{i+1}" style="width:84px;height:84px;border-radius:22px;display:flex;align-items:center;justify-content:center;font:800 50px Poppins;color:#020a2c;flex-shrink:0">{i+1}</span><div><span class=k2>{k}</span><b>{b}</b><small>{sm}</small></div></div>' for i,((k,b,sm),t) in enumerate(zip(passos,[t1,t2,t3])))
+    S1=f'<div class=k>[ O método em 3 passos ]</div>{sq}'
+    S2=f'''<div class=k style="color:#ff7a6b">[ O erro mais comum ]</div><div class=h data-d=.1>{erro_titulo}</div>
+<div class=x data-d=.6><div>{erros[0]}</div><div>{erros[1]}</div></div>
+<div style="display:flex;align-items:flex-end;gap:10px;margin-top:40px"><div data-d=.5 data-m=up>{otto(f"r2e{n}","serio","aberto",420)}</div>
+<div class="gb card2" style="flex:1;margin-bottom:70px" data-d=3.4 data-m=pop><div class=k style="margin-bottom:12px">📌 Salva</div><b>Para quando acontecer com você.</b></div></div>'''
+    C=[dict(t=0,html=S0,tr='fade'),dict(t=s1,html=S1,tr=['wipe','push','flip'][n%3],sfx='entrada_reveal'),dict(t=s2,html=S2,tr=['zoom','iris','wipe'][n%3],sfx='entrada_glitch')]
+    EV=[(0,'impacto_titulo',.2,.4)]+[(1,'pop_card',t-s1,.45) for t in (t1,t2,t3)]+[(2,'fecho_sucesso',1.3,.3),(2,'chime_cta',3.4,.5)]
+    js=JS+"\nconst _a=anim;anim=function(t){_a(t);document.querySelectorAll('.x div').forEach((el,i)=>{const L=t-TS[2]-1.2-i*.5;el.style.setProperty('--s',Math.max(0,Math.min(1,L/.4)))})};"
+    kw=dict(extra_css=CSS3,js=js,topo=TOPO,fim_extra=2.6)
+    nome=f'OG_OQVF_{n:02d}R'
+    if previa: return fazer(nome,voz,C,previa=[(0,2.4),(1,(t3-s1)+1.5),(2,4.2)],**kw)
+    return fazer(nome,voz,C,ev_extra=EV,trilha=TRILHA,trilha_vol=.13,**kw)
+
+V_EP2='''<div class=wa2><div class=whd><u></u><div>Seu maior cliente<small>online</small></div></div><div class=bd>
+<span class="tag t-co" data-d=.6 data-m=pop>60 DIAS EM ATRASO</span>
+<div class=msg data-d=1.4 data-m=pop>Preciso de mais um pedido. Urgente, pra essa semana! 🙏</div></div></div>'''
+V_EP3='''<div class="wa2 metr"><div class=l>META DO MÊS · DIA 20 DE 30</div><div class=bar><div class=fi data-w=58 data-t0=.8 data-du=1.6></div></div>
+<div style="display:flex;align-items:flex-end;gap:24px"><div class=big><span data-cnt=58 data-t0=.8 data-du=1.6>0</span>%</div><span class="tag t-co" data-d=2.2 data-m=pop>A META JÁ FUROU</span></div>
+<div class=l style="margin-top:22px;color:#b9c6ee">TIME DESANIMADO · 😮‍💨</div></div>'''
+V_EP4=f'''<div class=duo><div style="text-align:center" data-d=.6 data-m=pop><div class=bub2>Eu atendi<br>primeiro!</div>{rafa("e4a","firme",330)}</div>
+<div style="text-align:center" data-d=1.4 data-m=pop><div class=bub2>Mas eu<br>fechei!</div>{pessoa("e4b","firme",330,polo=("#4fd1a5","#1f9e74"),cabelo=("#1c1c1f","#0d0d0f"))}</div></div>'''
+V_EP5=f'''<div style="display:flex;flex-direction:column;align-items:center"><div class=bub2 data-d=.8 data-m=pop>Sempre fiz assim<br>e sempre deu certo.</div>
+{pessoa("e5a","firme",440,polo=("#6f8fd8","#3d5aa8"),cabelo=("#c9ccd2","#9a9da4"),bigode=True)}</div>'''
+V_EP6='''<div class="wa2 cm"><div class=u><u></u><div>cliente_insatisfeito<small style="display:block;font:500 22px Poppins;color:#8fb8ff">comentou no seu post</small></div></div>
+<div class=st2 data-d=.6>★★☆☆☆</div><p data-d=1.0>"Pedi orçamento e levaram 3 dias pra responder. Depois ninguém retornou." 😤</p>
+<div style="display:flex;gap:14px;margin-top:22px" data-d=1.8 data-m=pop><span class="tag t-co">❤ 27 CURTIDAS</span><span class="tag t-am">12 RESPOSTAS</span></div></div>'''
+EPS={
+ 2:dict(ep=('voz/2026-og-oqvf-ep02','Situação real · financeiro','Seu maior cliente está <i class=g>60 dias atrasado</i> e pede mais um pedido.',V_EP2,['Entrega normal: é o seu maior cliente','Bloqueia tudo até ele pagar','Liga, negocia o atraso e condiciona o novo pedido']),
+        resp=('voz/2026-og-oqvf-ep02-resposta',[('LIGUE VOCÊ','Ligue e entenda a causa do atraso','O dono liga, não o financeiro.'),('FORMALIZE','Acordo por escrito, com parcelas e datas','Combinado de boca some.'),('CONDICIONE','O novo pedido sai com condição','À vista, ou parcela do acordo em dia.')],'Ficar <i class=g>calado.</i>',['Medo de perder','Atraso vira hábito'])),
+ 3:dict(ep=('voz/2026-og-oqvf-ep03','Situação real · metas','Dia 20. A meta do mês <i class=g>já furou.</i>',V_EP3,['Reunião de cobrança com todo mundo','Aceita e foca no mês que vem','Olha o funil de cada vendedor e faz um plano de 10 dias']),
+        resp=('voz/2026-og-oqvf-ep03-resposta',[('SEPARE','O que ainda dá para fechar','As propostas abertas deste mês.'),('PERSONALIZE','Um plano por vendedor','Três ações claras para cada um.'),('ACOMPANHE','15 minutos por dia','Até o último dia do mês.')],'Cobrar <i class=g>todo mundo igual.</i>',['Bronca geral','Mudar a meta'])),
+ 4:dict(ep=('voz/2026-og-oqvf-ep04','Situação real · time comercial','Dois vendedores brigaram pelo <i class=g>mesmo cliente.</i>',V_EP4,['A venda é de quem fechou','Divide a comissão no meio','Escuta os dois e cria a regra da carteira']),
+        resp=('voz/2026-og-oqvf-ep04-resposta',[('DECIDA O CASO','Use o que já estava combinado','Se nada estava, divida só desta vez.'),('ESCREVA A REGRA','Quem cadastrou primeiro e por quanto tempo','O cliente tem dono, com prazo.'),('COMUNIQUE','Para o time todo, no mesmo dia','Regra que ninguém sabe não vale.')],'Decidir <i class=g>por afinidade.</i>',['Quem você gosta mais','Sem regra escrita'])),
+ 5:dict(ep=('voz/2026-og-oqvf-ep05','Situação real · gestão de pessoas','O funcionário mais antigo <i class=g>trava as mudanças.</i>',V_EP5,['Desliga: a empresa precisa andar','Deixa como está: ele é de confiança','Conversa franca, com prazo e apoio']),
+        resp=('voz/2026-og-oqvf-ep05-resposta',[('FATO E IMPACTO','Fale do fato, não da pessoa','Sem ataque, com exemplo concreto.'),('COMBINE','O que muda e em quanto tempo','E ofereça treinamento.'),('ACOMPANHE','De perto, com datas','Se não mudar, decisão com respeito.')],'Empurrar <i class=g>por gratidão.</i>',['Deixar para depois','O time paga a conta'])),
+ 6:dict(ep=('voz/2026-og-oqvf-ep06','Situação real · reputação','Um cliente reclamou nas redes. <i class=g>Em parte, com razão.</i>',V_EP6,['Apaga ou ignora','Responde se defendendo','Responde em público, curto, e resolve no privado'])),
+}
+if __name__=='__main__':
+    modo=sys.argv[1]; alvos=sys.argv[2:]
+    for a in alvos:
+        n=int(a.rstrip('r')); d=EPS[n]
+        if a.endswith("r"): r=resp(n,*d["resp"],previa=(modo=="previa"))
+        else: r=ep(n,*d["ep"],previa=(modo=="previa"))
