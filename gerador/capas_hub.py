@@ -9,7 +9,7 @@ from seuze import ze
 LOGO = '<img src="logo.png">'
 TIT = 'Venda mais. Reduza custos. <i>Recupere seu tempo.</i>'
 SUB = 'Seis frentes. Uma nova forma de gerir sua empresa.'
-CURTO = {'com': 'Comercial', 'rea': 'Reativa', 'ges': 'Gestão', 'int': 'Agentes e Automação', 'tra': 'Transformação', 'edu': 'Educação'}
+CURTO = {'com': 'Comercial', 'rea': 'Reativa', 'ges': 'Gestão', 'int': 'Intelligence', 'tra': 'Transformação', 'edu': 'Educação'}
 BASE = FONTS + """*{margin:0;padding:0;box-sizing:border-box}body{width:1080px;height:1350px;overflow:hidden;position:relative;font-family:'DM Sans';font-variant-numeric:lining-nums}
 canvas{position:absolute;inset:0}.glow{position:absolute;border-radius:50%;filter:blur(110px)}
 .br{position:absolute;left:80px;top:72px;display:flex;align-items:center;gap:16px}.tile{width:54px;height:54px;background:#fff;border-radius:14px;display:flex;align-items:center;justify-content:center}.tile img{width:46px}
@@ -24,9 +24,9 @@ def capa_a():
     for k, a in zip(KEYS, angs):
         x = cx + rx*math.cos(math.radians(a)); y = cy + ry*math.sin(math.radians(a))
         depth = (math.sin(math.radians(a)) + 1)/2  # 0 fundo, 1 frente
-        sc = .72 + .45*depth; op = .55 + .45*depth; c = COR[k]
+        sc = .84 + .32*depth; op = .88 + .12*depth; c = COR[k]
         orbs += f'''<div class=orb style="left:{x:.0f}px;top:{y:.0f}px;transform:translate(-50%,-50%) scale({sc:.2f});opacity:{op:.2f};z-index:{int(depth*10)+1};--c:{c}">
-<div class=gl>{svg(k, 'escuro', 74)}</div><b>{CURTO[k]}</b></div>'''
+<div class=gl>{svg(k, 'escuro', 74)}</div><small>DEDIKAR</small><b>{CURTO[k]}</b></div>'''
         beams += f'<path d="M{cx} {cy-40} Q {(cx+x)/2:.0f} {min(cy,y)-120:.0f} {x:.0f} {y:.0f}" stroke="{c}" stroke-opacity="{.25+.4*depth:.2f}" stroke-width="2.5" fill="none"/><circle cx="{(cx*.4+x*.6):.0f}" cy="{(min(cy,y)-60):.0f}" r="4" fill="{c}" opacity=".8"/>'
     css = BASE + """body{background:radial-gradient(120% 80% at 50% 70%,#0d2244 0%,#07080d 60%);color:#f6f4ee}
 h1{position:absolute;left:80px;right:80px;top:180px;font:600 86px/1.02 'Cormorant Garamond';letter-spacing:-1px}
@@ -42,7 +42,7 @@ box-shadow:0 30px 60px rgba(0,0,0,.55),0 0 0 14px rgba(56,217,236,.14),0 0 140px
 .gl{width:136px;height:136px;border-radius:50%;display:flex;align-items:center;justify-content:center;
 background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.22),rgba(255,255,255,.04) 45%,rgba(10,20,40,.85) 75%);
 border:1.5px solid color-mix(in srgb,var(--c) 70%,transparent);box-shadow:0 0 50px color-mix(in srgb,var(--c) 45%,transparent),inset 0 0 30px color-mix(in srgb,var(--c) 25%,transparent),0 25px 40px rgba(0,0,0,.5)}
-.orb b{display:block;margin-top:12px;font:600 26px 'DM Sans';white-space:nowrap;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+.orb small{display:block;margin-top:12px;font:500 15px 'JetBrains Mono';letter-spacing:4px;color:var(--c);text-shadow:0 2px 10px rgba(0,0,0,.9)}.orb b{display:block;margin-top:2px;font:600 26px 'DM Sans';white-space:nowrap;text-shadow:0 2px 12px rgba(0,0,0,.8)}
 """
     rings = ''.join(f'<div class=ring style="top:{cy-ry*s:.0f}px;width:{2*rx*s:.0f}px;height:{2*ry*s:.0f}px;border:{1.5 if s<1 else 2}px solid rgba(56,217,236,{.10+.18*s:.2f});box-shadow:{"0 0 60px rgba(56,217,236,.25), inset 0 0 60px rgba(56,217,236,.15)" if s==1 else "none"}"></div>' for s in (.45, .72, 1, 1.22))
     body = f'''{bg(23)}<div class=br><div class=tile>{LOGO}</div><div class=brand>Dedikar <span>IA</span></div></div>
@@ -78,7 +78,7 @@ h1 i{font-style:italic;color:#38d9ec}
     return css, body
 
 def capa_c():
-    row = ''.join(f'<div class=sy><div class=st>{svg(k,"claro",60)}</div><div><b>{CURTO[k]}</b><small>0{i+1}</small></div></div>' for i, k in enumerate(KEYS))
+    row = ''.join(f'<div class=sy><div class=st>{svg(k,"claro",60)}</div><div><small style="margin:0 0 2px">DEDIKAR</small><b>{CURTO[k]}</b></div></div>' for i, k in enumerate(KEYS))
     css = BASE + """body{background:#F2F5F9;color:#0a1b3a}
 .lines{position:absolute;inset:0;opacity:.55}
 .k2{position:absolute;left:80px;top:180px;font:500 22px 'JetBrains Mono';letter-spacing:5px;color:#0E6BB5}

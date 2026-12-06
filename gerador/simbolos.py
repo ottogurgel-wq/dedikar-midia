@@ -2,8 +2,8 @@
 Cada símbolo: traço principal (cor base) + um elemento de destaque (cor da família)."""
 NAVY = '#0a3979'; CIANO = '#38D9EC'
 COR = {'com': '#38D9EC', 'rea': '#43DFAF', 'ges': '#649DFF', 'int': '#B29AFF', 'tra': '#F1BF79', 'edu': '#F19EAF'}
-NOME = {'com': 'Dedikar Comercial', 'rea': 'Dedikar Reativa', 'ges': 'Dedikar Gestão', 'int': 'Agentes e Automação', 'tra': 'Transformação Inteligente', 'edu': 'Dedikar Educação'}
-ARQ = {'com': 'comercial', 'rea': 'reativa', 'ges': 'gestao', 'int': 'agentes-automacao', 'tra': 'transformacao', 'edu': 'educacao'}
+NOME = {'com': 'Dedikar Comercial', 'rea': 'Dedikar Reativa', 'ges': 'Dedikar Gestão', 'int': 'Dedikar Intelligence', 'tra': 'Dedikar Transformação', 'edu': 'Dedikar Educação'}
+ARQ = {'com': 'comercial', 'rea': 'reativa', 'ges': 'gestao', 'int': 'intelligence', 'tra': 'transformacao', 'edu': 'educacao'}
 SW = 2.75
 
 def _p(base, acc):

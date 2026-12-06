@@ -1,0 +1,76 @@
+<!doctype html><html><head><meta charset=utf-8><style>@font-face{font-family:'Cormorant Garamond';src:url('/home/claude/dedikar-midia/gerador/fonts/fontsource-cormorant-garamond-5.1.0/package/files/cormorant-garamond-latin-600-normal.woff2');font-weight:600;font-style:normal}
+@font-face{font-family:'Cormorant Garamond';src:url('/home/claude/dedikar-midia/gerador/fonts/fontsource-cormorant-garamond-5.1.0/package/files/cormorant-garamond-latin-600-italic.woff2');font-weight:600;font-style:italic}
+@font-face{font-family:'DM Sans';src:url('/home/claude/dedikar-midia/gerador/fonts/fontsource-dm-sans-5.1.0/package/files/dm-sans-latin-400-normal.woff2');font-weight:400;font-style:normal}
+@font-face{font-family:'DM Sans';src:url('/home/claude/dedikar-midia/gerador/fonts/fontsource-dm-sans-5.1.0/package/files/dm-sans-latin-500-normal.woff2');font-weight:500;font-style:normal}
+@font-face{font-family:'DM Sans';src:url('/home/claude/dedikar-midia/gerador/fonts/fontsource-dm-sans-5.1.0/package/files/dm-sans-latin-600-normal.woff2');font-weight:600;font-style:normal}
+@font-face{font-family:'DM Sans';src:url('/home/claude/dedikar-midia/gerador/fonts/fontsource-dm-sans-5.1.0/package/files/dm-sans-latin-700-normal.woff2');font-weight:700;font-style:normal}
+@font-face{font-family:'JetBrains Mono';src:url('/home/claude/dedikar-midia/gerador/fonts/fontsource-jetbrains-mono-5.1.0/package/files/jetbrains-mono-latin-500-normal.woff2');font-weight:500;font-style:normal}
+@font-face{font-family:'JetBrains Mono';src:url('/home/claude/dedikar-midia/gerador/fonts/fontsource-jetbrains-mono-5.1.0/package/files/jetbrains-mono-latin-700-normal.woff2');font-weight:700;font-style:normal}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-variant-numeric:lining-nums;width:1080px;height:1350px;background:#0b0b10;color:#f6f4ee;font-family:'DM Sans';overflow:hidden;position:relative}
+canvas{position:absolute;inset:0}
+.glow{position:absolute;border-radius:50%;filter:blur(110px)}
+.top{position:absolute;left:80px;right:80px;top:76px;display:flex;justify-content:space-between;align-items:center}
+.br{display:flex;align-items:center;gap:18px}.tile{width:58px;height:58px;background:#fff;border-radius:14px;display:flex;align-items:center;justify-content:center}.tile img{width:50px}
+.brand{font:600 36px 'Cormorant Garamond'}.brand span{color:#38d9ec}.sub{font:500 13px 'JetBrains Mono';letter-spacing:3px;color:#c9cad2;text-transform:uppercase;margin-top:2px}
+.cnt{font:500 24px 'JetBrains Mono';color:#c9cad2;letter-spacing:2px}
+.main{position:absolute;left:76px;right:76px;top:170px;bottom:160px;display:flex;flex-direction:column;justify-content:center;gap:30px}
+.k{font:500 25px 'JetBrains Mono';letter-spacing:4px;color:#38d9ec;text-transform:uppercase}
+h1{font:600 98px/1.02 'Cormorant Garamond';letter-spacing:-1px}
+h2{font:600 88px/1.05 'Cormorant Garamond';letter-spacing:-.5px}
+h1 i,h2 i,.g{font-style:italic;background:linear-gradient(100deg,#38d9ec 0%,#7aa2ff 45%,#b48cff 70%,#38d9ec 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;padding-right:.08em}
+p{font-size:37px;line-height:1.4;color:#d6d7de}p b{color:#fff}
+.card{display:flex;align-items:center;gap:24px;background:rgba(20,22,32,.86);border:1px solid rgba(255,255,255,.10);border-radius:20px;padding:26px 30px}
+.n{width:50px;height:50px;flex-shrink:0;border-radius:12px;border:1.5px solid rgba(56,217,236,.6);background:rgba(56,217,236,.10);color:#38d9ec;font:700 24px 'JetBrains Mono';display:flex;align-items:center;justify-content:center}
+.ck{width:50px;height:50px;flex-shrink:0;border-radius:50%;background:#38d9ec;display:flex;align-items:center;justify-content:center}
+.card b{display:block;font:600 37px/1.2 'DM Sans'}.card small{display:block;font:400 28px/1.3 'DM Sans';color:#a9abb6;margin-top:4px}
+.big{border:2.5px solid #38d9ec;border-radius:26px;padding:34px 36px;background:linear-gradient(90deg,rgba(56,217,236,.14),rgba(122,162,255,.05));box-shadow:0 0 70px rgba(56,217,236,.18)}
+.big .v{font:600 170px/1 'Cormorant Garamond';font-variant-numeric:lining-nums}.big .l{font:500 34px 'DM Sans';color:#d6d7de;margin-top:8px}
+.ph{width:210px;height:210px;border-radius:50%;padding:6px;background:linear-gradient(135deg,#38d9ec,#7aa2ff);box-shadow:0 0 60px rgba(56,217,236,.45)}
+.ph img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 25%;border:5px solid #0b0b10}
+.pill{display:inline-flex;align-items:center;gap:22px;background:#38d9ec;color:#0b0b10;border-radius:80px;padding:28px 52px;font:700 70px 'JetBrains Mono';letter-spacing:6px;box-shadow:0 0 70px rgba(56,217,236,.5);align-self:flex-start}
+.note{font:500 23px 'JetBrains Mono';color:#8d909c;letter-spacing:1px}
+.foot{position:absolute;left:80px;right:80px;bottom:76px;padding-top:24px;border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;font:500 24px 'JetBrains Mono';color:#f6f4ee}.foot span:last-child{color:#38d9ec}
+
+.hub{position:relative;height:520px;margin-top:10px}
+.hub svg{position:absolute;inset:0}
+.core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:150px;height:150px;border-radius:36px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 10px rgba(56,217,236,.12),0 0 90px rgba(56,217,236,.55)}
+.core img{width:120px}
+.nd{position:absolute;transform:translate(-50%,-50%);background:rgba(16,18,28,.94);border:1.5px solid rgba(56,217,236,.55);border-radius:18px;padding:14px 22px;text-align:center;box-shadow:0 0 30px rgba(56,217,236,.15)}
+.nd b{display:block;font:600 30px 'DM Sans'}.nd small{display:block;font:500 17px 'JetBrains Mono';letter-spacing:2px;color:#38d9ec;text-transform:uppercase;margin-top:4px}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:#38d9ec;box-shadow:0 0 12px #38d9ec;margin-right:10px}
+.win{background:rgba(14,16,24,.94);border:1px solid rgba(255,255,255,.12);border-radius:22px;overflow:hidden}
+.wb{display:flex;align-items:center;gap:10px;padding:16px 22px;border-bottom:1px solid rgba(255,255,255,.08);font:500 20px 'JetBrains Mono';color:#8d909c;letter-spacing:1px}
+.wb i{width:13px;height:13px;border-radius:50%;background:#2a2d3a;display:inline-block}
+.wb span{margin-left:auto;color:#38d9ec}
+.row{display:flex;align-items:center;gap:18px;padding:18px 24px;border-bottom:1px solid rgba(255,255,255,.06);font:500 27px 'DM Sans'}
+.row:last-child{border-bottom:0}
+.row em{font-style:normal;margin-left:auto;font:500 19px 'JetBrains Mono';letter-spacing:1px;padding:7px 14px;border-radius:30px}
+.ok{background:rgba(56,217,236,.14);color:#38d9ec}.wt{background:rgba(180,140,255,.14);color:#c7aaff}.nw{background:rgba(255,255,255,.07);color:#c9cad2}
+.blur{filter:blur(5px);color:#c9cad2}
+.list{display:flex;flex-wrap:wrap;gap:14px}
+.tag{font:500 24px 'DM Sans';padding:12px 22px;border-radius:40px;border:1px solid rgba(56,217,236,.35);background:rgba(56,217,236,.07)}
+.bars{display:flex;align-items:flex-end;gap:16px;height:190px;padding:20px 24px 0}
+.bars div{flex:1;border-radius:8px 8px 0 0;background:linear-gradient(180deg,#38d9ec,rgba(122,162,255,.35))}
+.kp{display:flex;gap:14px;padding:20px 24px}
+.kp div{flex:1;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:16px}
+.kp small{display:block;font:500 16px 'JetBrains Mono';letter-spacing:2px;color:#8d909c;text-transform:uppercase}
+.kp b{display:block;font:600 40px 'Cormorant Garamond';margin-top:6px}
+.term{font:500 23px/1.75 'JetBrains Mono';padding:20px 26px;color:#c9cad2}
+.term b{color:#38d9ec;font-weight:500}.term u{text-decoration:none;color:#b48cff}
+.door{display:flex;gap:24px;align-items:flex-start;background:rgba(20,22,32,.88);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:30px 32px}
+.door.on{border:2px solid #38d9ec;box-shadow:0 0 60px rgba(56,217,236,.2);background:linear-gradient(90deg,rgba(56,217,236,.12),rgba(122,162,255,.04))}
+.door .t{font:500 22px 'JetBrains Mono';color:#38d9ec;letter-spacing:3px;text-transform:uppercase}
+.door b{display:block;font:600 40px 'DM Sans';margin-top:6px}.door p{font-size:29px;margin-top:6px;color:#b9bbc5}
+.sim{font:500 18px 'JetBrains Mono';color:#6f7280;letter-spacing:1px}
+</style></head><body><canvas id=c></canvas>
+<div class=glow style="width:620px;height:620px;left:-260px;top:760px;background:rgba(56,217,236,.13)"></div>
+<div class=glow style="width:640px;height:640px;right:-300px;top:-240px;background:rgba(56,217,236,.10)"></div>
+<script>const c=document.getElementById('c');c.width=1080;c.height=1350;const x=c.getContext('2d');let s=496;const r=()=>{s=(s*16807)%2147483647;return s/2147483647};
+const p=[];for(let i=0;i<75;i++)p.push([r()*1080,r()*1350]);x.lineWidth=1;
+for(const a of p)for(const b of p){const d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(d>0&&d<180){x.strokeStyle='rgba(56,217,236,'+(.16*(1-d/180))+')';x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.stroke()}}
+for(const a of p){x.fillStyle=r()>.5?'rgba(56,217,236,.6)':'rgba(122,162,255,.5)';x.beginPath();x.arc(a[0],a[1],2.6,0,7);x.fill()}
+x.fillStyle='rgba(255,255,255,.03)';for(let i=0;i<1080;i+=36)for(let j=0;j<1350;j+=36)x.fillRect(i,j,2,2);</script>
+<div class=top><div class=br><div class=tile><img src="logo.png"></div><div><div class=brand>Dedikar <span>IA</span></div></div></div><div class=cnt>5/7</div></div>
+<div class=main><div class=k>04 · Dedikar Intelligence</div><h2>Um time de IA <i>trabalhando por você.</i></h2><p>Agentes que atendem, organizam e acompanham a operação. Nada sai sem a aprovação do dono.</p><div class=win><div class=wb><i></i><i></i><i></i>&nbsp;dedikar:~$ agentes<span>● 4 ativos</span></div>
+<div class=term><b>coordenadora</b> · distribuiu 12 tarefas<br><b>atendimento</b> · 31 conversas respondidas<br><b>marketing</b> · post de amanhã pronto<br><b>financeiro</b> · 2 cobranças <u>aguardando sua aprovação</u></div></div><div class=list><span class=tag>Agentes de IA</span><span class=tag>Automação de processos</span><span class=tag>Assistente personalizado</span></div></div><div class=foot><span>@dedikar.ia</span><span>Arraste →</span></div></body></html>
