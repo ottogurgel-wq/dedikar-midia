@@ -28,12 +28,23 @@ for _x, _y in POS:
     SE.append((round(CX+_ux*118), round(CY+_uy*118), round(_x-_ux*84), round(_y-_uy*84)))
 T_LINES = 3.0; T_FOCUS = 7.6; FOC = 3.0; T_END = T_FOCUS + 6*FOC  # 20.1
 
+from PIL import Image as _I
+import io as _io
+def _b64(n):
+    im = _I.open(M/'gerador'/f'ag_{n}.jpg').resize((320, 320)); b = _io.BytesIO(); im.save(b, 'JPEG', quality=88)
+    return base64.b64encode(b.getvalue()).decode()
+AGS = [('clara', 'Clara', 'Atendimento'), ('zoe', 'Zoe', 'Comercial'), ('orion', 'Orion', 'Financeiro'), ('olga', 'Olga', 'Administrativo')]
+def chips(k, prods):
+    if k == 'int':
+        return '<div class=avs>' + ''.join(f'<div class=av><div class=fo style="background-image:url(data:image/jpeg;base64,{_b64(a)})"></div><small>{n.upper()}</small><b>{ar}</b></div>' for a, n, ar in AGS) + '</div>'
+    return '<div class=chips>' + ''.join(f'<span class=ch>{c}</span>' for c in prods) + '</div>'
+
 def html():
     nodes = ''.join(f'''<div class=nd id=n{i} style="left:{x}px;top:{y}px"><div class=tl><svg viewBox="0 0 48 48" width=72 height=72>{IC[k]}</svg></div>
 <div class=pr>{PRE.get(k, "DEDIKAR")}</div><div class=nm>{n}</div><div class=vb>{v}</div></div>''' for i, ((k, n, v, *_), (x, y)) in enumerate(zip(FAM, POS)))
     lines = ''.join(f'<line id="l{i}" x1="{a}" y1="{b}" x2="{a}" y2="{b}"></line>' for i, (a, b, c, d) in enumerate(SE))
     pans = ''.join(f'''<div class=pan id=p{i}><div class=ph><span class=dot></span>{PRE.get(k, 'DEDIKAR')} {n.upper()} · {v.upper()}</div>
-<div class=chips>{''.join(f'<span class=ch>{c}</span>' for c in prods)}</div><div class=st><span class=dot></span>{st}</div></div>'''
+{chips(k, prods)}<div class=st><span class=dot></span>{st}</div></div>'''
                    for i, (k, n, v, prods, st) in enumerate(FAM))
     css = FONTS + """
 *{margin:0;padding:0;box-sizing:border-box}body{width:1080px;height:1920px;background:#07080d;color:#f6f4ee;font-family:'DM Sans';overflow:hidden;position:relative}
@@ -57,6 +68,7 @@ svg.ln line{stroke:#5fd8ec;stroke-dasharray:2 14;stroke-width:4;stroke-linecap:r
 .ph{font:500 24px 'JetBrains Mono';letter-spacing:3px;color:#38d9ec}
 .chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
 .ch{font:500 28px 'DM Sans';padding:12px 22px;border-radius:40px;border:1px solid rgba(56,217,236,.4);background:rgba(56,217,236,.08);opacity:0;display:inline-block}
+.avs{display:flex;gap:14px;margin-top:20px}.av{flex:1;text-align:center;opacity:0}.fo{width:132px;height:132px;margin:0 auto;border-radius:50%;background-size:175%;background-position:50% 22%;border:2.5px solid #B29AFF;box-shadow:0 0 28px rgba(178,154,255,.65)}.av small{display:block;font:500 14px 'JetBrains Mono';letter-spacing:3px;color:#B29AFF;margin-top:10px}.av b{display:block;font:600 23px 'DM Sans';margin-top:2px}
 .st{margin-top:20px;font:500 22px 'JetBrains Mono';color:#c9cad2;letter-spacing:1px}
 .dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:#38d9ec;box-shadow:0 0 12px #38d9ec;margin-right:12px;vertical-align:middle}
 .end{position:absolute;left:70px;right:70px;top:1560px;text-align:center;opacity:0}
@@ -97,7 +109,7 @@ function setT(t){{bg(t);
    f.style.left=(q[0]+(q[2]-q[0])*ph)+'px';f.style.top=(q[1]+(q[3]-q[1])*ph)+'px';f.style.opacity=vis?(focus>=0&&!on?.15:Math.sin(ph*3.14)):0}}
   const pan=document.getElementById('p'+i);const pt=t-({T_FOCUS}+i*{FOC});const pin=ez(pt/.35)*(1-ez((pt-{FOC}+.3)/.3));
   pan.style.opacity=focus===i?pin:0;pan.style.transform='translateY('+(30*(1-ez(pt/.35)))+'px)';
-  pan.querySelectorAll('.ch').forEach((c,k)=>{{const cu=ez((pt-.25-k*.12)/.3);c.style.opacity=cu;c.style.transform='translateY('+(14*(1-cu))+'px)'}});
+  pan.querySelectorAll('.ch,.av').forEach((c,k)=>{{const cu=ez((pt-.25-k*.12)/.3);c.style.opacity=cu;c.style.transform='translateY('+(14*(1-cu))+'px)'}});
  }});
  const e=document.querySelector('.end');e.style.opacity=endu;e.style.transform='translateY('+(40*(1-endu))+'px)';
  document.querySelector('.pill').style.transform='scale('+(1+.03*Math.sin(t*4))+')';
@@ -127,7 +139,7 @@ if __name__ == '__main__':
     mode = sys.argv[1]
     fr = R/'_hubfr'; shutil.rmtree(fr, ignore_errors=True); fr.mkdir()
     if mode == 'previa':
-        asyncio.run(shots(html(), fr, [int(t*FPS) for t in (6.8, 9.5, 18.5, 28.5)])); print(sorted(fr.glob('*.jpg')))
+        asyncio.run(shots(html(), fr, [int(t*FPS) for t in (17.2, 18.6)])); print(sorted(fr.glob('*.jpg')))
     else:
         asyncio.run(shots(html(), fr))
         out = M/'dedikar'/'2026-12-hub-premium-2027'; out.mkdir(parents=True, exist_ok=True); v = str(R/'_hub_v.mp4')
