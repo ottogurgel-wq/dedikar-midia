@@ -15,6 +15,8 @@ CSS = FONTS + """*{margin:0;padding:0;box-sizing:border-box}
 body{width:1080px;height:1350px;overflow:hidden;position:relative;font-family:'DM Sans';font-variant-numeric:lining-nums}
 body.d{background:radial-gradient(110% 70% at 85% 8%,color-mix(in srgb,var(--c) 20%,#07080d) 0%,#07080d 58%);color:#f6f4ee}
 body.l{background:linear-gradient(170deg,#ffffff 0%,#EEF2F8 60%,#E6ECF5 100%);color:#0a1b3a}
+body.m{background:radial-gradient(95% 60% at 88% 0%,color-mix(in srgb,var(--c) 34%,#1b4b90) 0%,transparent 70%),linear-gradient(165deg,#1d4f97 0%,#113270 42%,#0a1a3d 100%);color:#f6f4ee}
+body.m canvas{opacity:.4}
 canvas{position:absolute;inset:0;opacity:.55}.glow{display:none}
 .br{position:absolute;left:80px;top:72px;display:flex;align-items:center;gap:16px;z-index:5}
 .tile{width:54px;height:54px;background:#fff;border-radius:14px;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(9,55,121,.18)}.tile img{width:46px}
@@ -47,13 +49,13 @@ p.sub{font:400 31px/1.38 'DM Sans';color:#c9cad2}body.l p.sub{color:#3a4a66}
 
 def frame(i, k, body, tema='d', seed=7):
     c = COR[k] if k else '#38D9EC'
-    fundo = bg(seed + i*31) if tema == 'd' else '<svg style="position:absolute;inset:0;opacity:.5" viewBox="0 0 1080 1350">' + ''.join(f'<path d="M{a} {b}L{c2} {d}" stroke="#9fb4d1" stroke-width="1"/><circle cx="{c2}" cy="{d}" r="3" fill="#9fb4d1"/>' for a, b, c2, d in [(720, 60, 990, 230), (990, 230, 1050, 470), (880, 0, 990, 230), (0, 1150, 210, 1250), (210, 1250, 420, 1350), (820, 1260, 1080, 1190)]) + '</svg>'
+    fundo = bg(seed + i*31) if tema != 'l' else '<svg style="position:absolute;inset:0;opacity:.5" viewBox="0 0 1080 1350">' + ''.join(f'<path d="M{a} {b}L{c2} {d}" stroke="#9fb4d1" stroke-width="1"/><circle cx="{c2}" cy="{d}" r="3" fill="#9fb4d1"/>' for a, b, c2, d in [(720, 60, 990, 230), (990, 230, 1050, 470), (880, 0, 990, 230), (0, 1150, 210, 1250), (210, 1250, 420, 1350), (820, 1260, 1080, 1190)]) + '</svg>'
     return f'''<!doctype html><html><head><meta charset=utf-8><style>{CSS}</style></head><body class={tema} style="--c:{c}">{fundo}
 <div class=br><div class=tile>{LOGO}</div><div class=brand>Dedikar <span>IA</span></div></div><div class=cnt>{i}/{T}</div>
 {body}<div class=foot><span>@dedikar.ia</span><span>{"Converse com nossa equipe" if i == T else "Arraste →"}</span></div></body></html>'''
 
 def cab(k, tema='d', selo=''):
-    return f'''<div class=pil><div class=orb>{svg(k, 'escuro' if tema == 'd' else 'claro', 62)}</div><div class=pn><small>{PRE[k]}</small><b>{NOME[k]}</b></div><div class=vb>{VERBO[k]}</div></div>{f"<div class=selo>{selo}</div>" if selo else ""}'''
+    return f'''<div class=pil><div class=orb>{svg(k, 'claro' if tema == 'l' else 'escuro', 62)}</div><div class=pn><small>{PRE[k]}</small><b>{NOME[k]}</b></div><div class=vb>{VERBO[k]}</div></div>{f"<div class=selo>{selo}</div>" if selo else ""}'''
 
 # ---------- 1 · capa
 def s1():
@@ -119,18 +121,18 @@ def s3():
 # ---------- 4 · Gestão (claro)
 def s4():
     bars = ''.join(f'<rect x="{20+i*62}" y="{170-h}" width="40" height="{h}" rx="7" fill="url(#gb)"/>' for i, h in enumerate([58, 84, 70, 106, 96, 128, 118, 150]))
-    css = """<style>.pan{position:absolute;left:20px;right:0;top:24px;background:#fff;border-radius:28px;padding:24px 28px 20px;box-shadow:0 60px 100px rgba(9,55,121,.25),0 4px 12px rgba(9,55,121,.08);transform:perspective(1500px) rotateY(-13deg) rotateX(5deg);transform-origin:right center}
+    css = """<style>.pan{position:absolute;left:20px;right:0;top:24px;background:linear-gradient(180deg,#ffffff,#EAF1FA);border-radius:28px;padding:24px 28px 20px;box-shadow:0 60px 110px rgba(0,0,0,.5),0 0 90px rgba(100,157,255,.35);transform:perspective(1500px) rotateY(-13deg) rotateX(5deg);transform-origin:right center}
 .tb{display:flex;align-items:center;gap:9px;font:500 17px 'JetBrains Mono';color:#7a8aa6;letter-spacing:1px;margin-bottom:18px}.tb i{width:11px;height:11px;border-radius:50%;background:#d5dde9}.tb span{margin-left:auto;color:#0E6BB5}
 .kp{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.kp div{background:#F2F5F9;border-radius:16px;padding:22px 20px}
 .kp small{font:500 15px 'JetBrains Mono';letter-spacing:2px;color:#7a8aa6}.kp b{display:block;font:600 50px 'Cormorant Garamond';color:#093779;margin-top:2px}.kp u{text-decoration:none;font:600 15px 'DM Sans';color:#1a9b6c}
 </style>"""
-    return frame(4, 'ges', f'''{css}<div class=main>{cab('ges', 'l')}<h2>Menos achismo. <i>Mais controle.</i></h2>
+    return frame(4, 'ges', f'''{css}<div class=main>{cab('ges', 'm')}<h2>Menos achismo. <i>Mais controle.</i></h2>
 <p class=sub>Financeiro, caixa e indicadores em uma visão integrada do negócio.</p>
 <div class=vis><div class=pan><div class=tb><i></i><i></i><i></i>&nbsp;Painel financeiro · dezembro<span>● atualizado hoje</span></div>
 <div class=kp><div><small>ENTRADAS</small><b>R$ 48.200</b><u>▲ 12% no mês</u></div><div><small>A PAGAR</small><b>R$ 12.940</b><u style="color:#7a8aa6">7 contas</u></div><div><small>CAIXA</small><b>R$ 35.260</b><u>▲ positivo</u></div></div>
 <svg viewBox="0 0 520 190" style="width:100%;margin-top:30px"><defs><linearGradient id=gb x1=0 y1=0 x2=0 y2=1><stop offset=0 stop-color="#649DFF"/><stop offset=1 stop-color="#cfe0ff"/></linearGradient></defs>
 <path d="M0 170H520" stroke="#e1e8f2"/>{bars}<path d="M40 100L102 78 164 90 226 56 288 64 350 34 412 42 474 14" fill="none" stroke="#093779" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="474" cy="14" r="7" fill="#093779"/></svg></div></div>
-<div class=nota>Painel de demonstração com dados fictícios.</div></div>''', 'l')
+<div class=nota>Painel de demonstração com dados fictícios.</div></div>''', 'm')
 
 # ---------- 5 · Intelligence
 def s5():
@@ -173,13 +175,13 @@ def s7():
           ('Financeiro', 'Visão clara de receitas, contas e caixa.'), ('Marketing', 'Comunicação com as famílias e captação.')]
     cards = ''.join(f'<div class=fc><i>0{i+1}</i><b>{t}</b><span>{d}</span></div>' for i, (t, d) in enumerate(fr))
     css = """<style>.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;position:relative;z-index:2}
-.fc{background:#fff;border-radius:24px;padding:36px 30px 34px;box-shadow:0 26px 50px rgba(9,55,121,.12),inset 0 4px 0 #F19EAF}
-.fc i{font:700 18px 'JetBrains Mono';font-style:normal;color:#E0768E;letter-spacing:2px}.fc b{display:block;font:600 46px 'Cormorant Garamond';color:#093779;margin-top:6px}
-.fc span{display:block;font:400 27px/1.3 'DM Sans';color:#3a4a66;margin-top:4px}.gh{position:absolute;right:-150px;bottom:-190px;opacity:.07;z-index:1}
-.pq{font:500 26px 'DM Sans';color:#3a4a66;border-left:4px solid #F19EAF;padding-left:18px;margin-top:34px;position:relative;z-index:2}</style>"""
-    return frame(7, 'edu', f'''{css}<div class=main style="--c2:#E0768E">{cab('edu', 'l')}<h2 style="font-size:64px">O futuro da educação começa com uma <i>gestão inteligente.</i></h2>
+.fc{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-radius:24px;padding:36px 30px 34px;box-shadow:0 26px 50px rgba(0,0,0,.35),inset 0 4px 0 #F19EAF}
+.fc i{font:700 18px 'JetBrains Mono';font-style:normal;color:#F19EAF;letter-spacing:2px}.fc b{display:block;font:600 46px 'Cormorant Garamond';color:#fff;margin-top:6px}
+.fc span{display:block;font:400 27px/1.3 'DM Sans';color:#d9deea;margin-top:4px}.gh{position:absolute;right:-150px;bottom:-190px;opacity:.07;z-index:1}
+.pq{font:500 26px 'DM Sans';color:#e6e9f2;border-left:4px solid #F19EAF;padding-left:18px;margin-top:34px;position:relative;z-index:2}</style>"""
+    return frame(7, 'edu', f'''{css}<div class=main style="--c2:#E0768E">{cab('edu', 'm')}<h2 style="font-size:64px">O futuro da educação começa com uma <i>gestão inteligente.</i></h2>
 <p class=sub>Unimos desenvolvimento pedagógico, gestão educacional e tecnologia para transformar instituições de ensino.</p>
-<div class=vis><div class=gh>{svg('edu', 'claro', 520)}</div><div class=grid>{cards}</div><div class=pq>Para proprietários, diretores e coordenadores de instituições de ensino.</div></div></div>''', 'l')
+<div class=vis><div class=gh>{svg('edu', 'escuro', 520)}</div><div class=grid>{cards}</div><div class=pq>Para proprietários, diretores e coordenadores de instituições de ensino.</div></div></div>''', 'm')
 
 # ---------- 8 · CTA
 def s8():
@@ -194,7 +196,7 @@ def s8():
 .url{margin-top:30px;font:500 26px 'JetBrains Mono';letter-spacing:3px;color:#f6f4ee}</style>"""
     return frame(8, None, f'''{css}<div class=ct><div class=core>{LOGO}</div><h2>O próximo nível da sua organização <i>começa aqui.</i></h2>
 <p>Conte seu desafio. Conheça nossas soluções. Descubra novas possibilidades.</p><div class=pill>Converse com nossa equipe</div>
-<div class=op><div><small>15 MIN · ONLINE</small><b>Apresentação comercial</b></div><div><small>45 MIN · R$ 197</small><b>Diagnóstico Transformação Inteligente</b></div></div>
+<div class=op><div><small>15 MIN · ONLINE</small><b>Apresentação comercial</b></div><div><small>45 MIN · COM PLANO DE AÇÃO</small><b>Diagnóstico Transformação Inteligente</b></div></div>
 <div class=rw>{row}</div><div class=url>dedikaria.com.br · @dedikar.ia</div></div>''')
 
 
@@ -219,8 +221,8 @@ box-shadow:0 0 50px rgba(178,154,255,.45),inset 0 0 40px rgba(56,217,236,.16),0 
 
 # ---------- extras só para a prévia do feed
 def x_alerta():
-    return f'''<!doctype html><html><head><meta charset=utf-8><style>{CSS}h1{{position:absolute;left:80px;right:80px;top:330px;font:600 118px/1 'Cormorant Garamond';letter-spacing:-2px;color:#093779}}h1 i{{font-style:italic;color:#0E6BB5}}
-.k{{position:absolute;left:80px;top:250px;font:700 22px 'JetBrains Mono';letter-spacing:5px;color:#fff;background:#093779;padding:10px 18px;border-radius:8px}}</style></head><body class=l style="--c:#38D9EC">
+    return f'''<!doctype html><html><head><meta charset=utf-8><style>{CSS}h1{{position:absolute;left:80px;right:80px;top:330px;font:600 118px/1 'Cormorant Garamond';letter-spacing:-2px;color:#fff}}h1 i{{font-style:italic;color:#38d9ec}}
+.k{{position:absolute;left:80px;top:250px;font:700 22px 'JetBrains Mono';letter-spacing:5px;color:#07080d;background:#38d9ec;padding:10px 18px;border-radius:8px}}</style></head><body class=m style="--c:#38D9EC">
 <div class=br><div class=tile>{LOGO}</div><div class=brand>Dedikar <span>IA</span></div></div><div class=k>ALERTA AO EMPRESÁRIO</div>
 <h1>Sua empresa tem 7 planilhas. <i>E nenhuma resposta.</i></h1><div class=foot><span>@dedikar.ia</span><span>Arraste →</span></div></body></html>'''
 
