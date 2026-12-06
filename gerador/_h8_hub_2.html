@@ -1,0 +1,54 @@
+<!doctype html><html><head><meta charset=utf-8><style>@font-face{font-family:'Cormorant Garamond';src:url('/home/claude/dedikar-midia/gerador/fonts/fontsource-cormorant-garamond-5.1.0/package/files/cormorant-garamond-latin-600-normal.woff2');font-weight:600;font-style:normal}
+@font-face{font-family:'Cormorant Garamond';src:url('/home/claude/dedikar-midia/gerador/fonts/fontsource-cormorant-garamond-5.1.0/package/files/cormorant-garamond-latin-600-italic.woff2');font-weight:600;font-style:italic}
+@font-face{font-family:'DM Sans';src:url('/home/claude/dedikar-midia/gerador/fonts/fontsource-dm-sans-5.1.0/package/files/dm-sans-latin-400-normal.woff2');font-weight:400;font-style:normal}
+@font-face{font-family:'DM Sans';src:url('/home/claude/dedikar-midia/gerador/fonts/fontsource-dm-sans-5.1.0/package/files/dm-sans-latin-500-normal.woff2');font-weight:500;font-style:normal}
+@font-face{font-family:'DM Sans';src:url('/home/claude/dedikar-midia/gerador/fonts/fontsource-dm-sans-5.1.0/package/files/dm-sans-latin-600-normal.woff2');font-weight:600;font-style:normal}
+@font-face{font-family:'DM Sans';src:url('/home/claude/dedikar-midia/gerador/fonts/fontsource-dm-sans-5.1.0/package/files/dm-sans-latin-700-normal.woff2');font-weight:700;font-style:normal}
+@font-face{font-family:'JetBrains Mono';src:url('/home/claude/dedikar-midia/gerador/fonts/fontsource-jetbrains-mono-5.1.0/package/files/jetbrains-mono-latin-500-normal.woff2');font-weight:500;font-style:normal}
+@font-face{font-family:'JetBrains Mono';src:url('/home/claude/dedikar-midia/gerador/fonts/fontsource-jetbrains-mono-5.1.0/package/files/jetbrains-mono-latin-700-normal.woff2');font-weight:700;font-style:normal}*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1350px;overflow:hidden;position:relative;font-family:'DM Sans';font-variant-numeric:lining-nums}
+body.d{background:radial-gradient(110% 70% at 85% 8%,color-mix(in srgb,var(--c) 20%,#07080d) 0%,#07080d 58%);color:#f6f4ee}
+body.l{background:linear-gradient(170deg,#ffffff 0%,#EEF2F8 60%,#E6ECF5 100%);color:#0a1b3a}
+canvas{position:absolute;inset:0;opacity:.55}.glow{display:none}
+.br{position:absolute;left:80px;top:72px;display:flex;align-items:center;gap:16px;z-index:5}
+.tile{width:54px;height:54px;background:#fff;border-radius:14px;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(9,55,121,.18)}.tile img{width:46px}
+.brand{font:600 34px 'Cormorant Garamond'}.brand span{color:#38d9ec}body.l .brand span{color:#0E6BB5}
+.cnt{position:absolute;right:80px;top:86px;font:500 22px 'JetBrains Mono';letter-spacing:2px;opacity:.7;z-index:5}
+.foot{position:absolute;left:80px;right:80px;bottom:64px;display:flex;justify-content:space-between;font:500 22px 'JetBrains Mono';z-index:5}
+.foot span:last-child{color:var(--c)}body.l .foot span:last-child{color:#0E6BB5}
+.main{position:absolute;left:80px;right:80px;top:176px;bottom:130px;display:flex;flex-direction:column;gap:24px;z-index:4}
+.pil{display:flex;align-items:center;gap:22px}
+.orb{width:108px;height:108px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;
+background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.22),rgba(255,255,255,.04) 45%,rgba(10,20,40,.85) 75%);
+border:1.5px solid color-mix(in srgb,var(--c) 70%,transparent);box-shadow:0 0 50px color-mix(in srgb,var(--c) 45%,transparent),inset 0 0 26px color-mix(in srgb,var(--c) 25%,transparent)}
+body.l .orb{background:#fff;border:0;box-shadow:0 18px 40px rgba(9,55,121,.16),0 0 0 6px color-mix(in srgb,var(--c) 22%,transparent)}
+.pn small{display:block;font:500 17px 'JetBrains Mono';letter-spacing:5px;color:var(--c)}body.l .pn small{color:#0E6BB5}
+.pn b{display:block;font:600 46px/1.05 'DM Sans'}
+.vb{margin-left:auto;font:500 18px 'JetBrains Mono';letter-spacing:3px;text-transform:uppercase;padding:10px 18px;border-radius:40px;border:1px solid color-mix(in srgb,var(--c) 60%,transparent);color:var(--c);white-space:nowrap}
+body.l .vb{color:#093779;border-color:#b9c7dc;background:#fff}
+.selo{align-self:flex-start;font:700 17px 'JetBrains Mono';letter-spacing:3px;padding:9px 16px;border-radius:8px;background:var(--c);color:#07080d}
+h2{font:600 72px/1.04 'Cormorant Garamond';letter-spacing:-.8px}
+h2 i{font-style:italic;background:linear-gradient(100deg,var(--c),#7aa2ff 70%);-webkit-background-clip:text;color:transparent;padding-right:.06em}
+body.l h2{color:#093779}body.l h2 i{background:linear-gradient(100deg,#0E6BB5,var(--c2,#1fb7cf));-webkit-background-clip:text}
+p.sub{font:400 31px/1.38 'DM Sans';color:#c9cad2}body.l p.sub{color:#3a4a66}
+.vis{flex:1;position:relative;min-height:0}
+.nota{font:500 16px 'JetBrains Mono';letter-spacing:1px;opacity:.55}
+.gc{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);border-radius:22px;box-shadow:0 24px 50px rgba(0,0,0,.4),inset 3px 0 0 var(--c)}
+.gc small{display:block;font:500 16px 'JetBrains Mono';letter-spacing:2px;color:var(--c);text-transform:uppercase}
+.gc b{display:block;font:600 28px/1.2 'DM Sans';margin-top:4px}
+.gc em{font:500 17px 'JetBrains Mono';font-style:normal;margin-left:auto;padding:7px 14px;border-radius:30px;background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c);white-space:nowrap}
+</style></head><body class=d style="--c:#38D9EC"><canvas id=c></canvas>
+<div class=glow style="width:620px;height:620px;left:-260px;top:760px;background:rgba(56,217,236,.13)"></div>
+<div class=glow style="width:640px;height:640px;right:-300px;top:-240px;background:rgba(56,217,236,.10)"></div>
+<script>const c=document.getElementById('c');c.width=1080;c.height=1350;const x=c.getContext('2d');let s=69;const r=()=>{s=(s*16807)%2147483647;return s/2147483647};
+const p=[];for(let i=0;i<75;i++)p.push([r()*1080,r()*1350]);x.lineWidth=1;
+for(const a of p)for(const b of p){const d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(d>0&&d<180){x.strokeStyle='rgba(56,217,236,'+(.16*(1-d/180))+')';x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.stroke()}}
+for(const a of p){x.fillStyle=r()>.5?'rgba(56,217,236,.6)':'rgba(122,162,255,.5)';x.beginPath();x.arc(a[0],a[1],2.6,0,7);x.fill()}
+x.fillStyle='rgba(255,255,255,.03)';for(let i=0;i<1080;i+=36)for(let j=0;j<1350;j+=36)x.fillRect(i,j,2,2);</script>
+<div class=br><div class=tile><img src="logo.png"></div><div class=brand>Dedikar <span>IA</span></div></div><div class=cnt>2/8</div>
+<style>.fl{position:relative;display:flex;flex-direction:column;gap:26px;padding-left:78px;transform:perspective(1500px) rotateY(-9deg) rotateX(2deg);transform-origin:left center;margin-top:6px}
+.fl:before{content:'';position:absolute;left:27px;top:30px;bottom:30px;border-left:3px dashed var(--c);opacity:.7}
+.stp{position:relative;display:flex;align-items:center;gap:18px;padding:32px 28px}.stp b{font-size:32px}.stp small{font-size:17px}.stp em{font-size:18px}
+.nb{position:absolute;left:-78px;width:56px;height:56px;border-radius:50%;border:2px solid var(--c);background:#07101c;display:flex;align-items:center;justify-content:center;font:700 22px 'JetBrains Mono';color:var(--c);box-shadow:0 0 24px color-mix(in srgb,var(--c) 50%,transparent)}</style><div class=main><div class=pil><div class=orb><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="62" height="62"><path d="M7 10h26l-10 12v10l-6 4V22z" fill="none" stroke="#FFFFFF" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 38l7-7 4 4 6-8" fill="none" stroke="#38D9EC" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M39 27h5v5" fill="none" stroke="#38D9EC" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class=pn><small>DEDIKAR</small><b>Comercial</b></div><div class=vb>vender</div></div><h2>Mais oportunidades. <i>Mais vendas.</i></h2>
+<p class=sub>Encontre, atenda e acompanhe seus potenciais clientes com ferramentas inteligentes.</p>
+<div class=vis><div class=fl><div class="gc stp"><div class=nb>1</div><div><small>Prospecção · Orion</small><b>38 empresas do seu segmento encontradas</b></div><em>hoje</em></div><div class="gc stp"><div class=nb>2</div><div><small>Atendimento · agente no WhatsApp</small><b>"Olá! Posso ajudar com o seu orçamento?"</b></div><em>respondido</em></div><div class="gc stp"><div class=nb>3</div><div><small>Acompanhamento · CRM</small><b>Proposta enviada · retorno marcado</b></div><em>em andamento</em></div><div class="gc stp"><div class=nb>4</div><div><small>Agendamento</small><b>Reunião confirmada · terça, 9h</b></div><em>convite enviado</em></div></div></div><div class=nota>Demonstração com dados fictícios.</div></div><div class=foot><span>@dedikar.ia</span><span>Arraste →</span></div></body></html>

@@ -1,0 +1,43 @@
+<!doctype html><html><head><meta charset=utf-8><style>@font-face{font-family:'Cormorant Garamond';src:url('/home/claude/dedikar-midia/gerador/fonts/fontsource-cormorant-garamond-5.1.0/package/files/cormorant-garamond-latin-600-normal.woff2');font-weight:600;font-style:normal}
+@font-face{font-family:'Cormorant Garamond';src:url('/home/claude/dedikar-midia/gerador/fonts/fontsource-cormorant-garamond-5.1.0/package/files/cormorant-garamond-latin-600-italic.woff2');font-weight:600;font-style:italic}
+@font-face{font-family:'DM Sans';src:url('/home/claude/dedikar-midia/gerador/fonts/fontsource-dm-sans-5.1.0/package/files/dm-sans-latin-400-normal.woff2');font-weight:400;font-style:normal}
+@font-face{font-family:'DM Sans';src:url('/home/claude/dedikar-midia/gerador/fonts/fontsource-dm-sans-5.1.0/package/files/dm-sans-latin-500-normal.woff2');font-weight:500;font-style:normal}
+@font-face{font-family:'DM Sans';src:url('/home/claude/dedikar-midia/gerador/fonts/fontsource-dm-sans-5.1.0/package/files/dm-sans-latin-600-normal.woff2');font-weight:600;font-style:normal}
+@font-face{font-family:'DM Sans';src:url('/home/claude/dedikar-midia/gerador/fonts/fontsource-dm-sans-5.1.0/package/files/dm-sans-latin-700-normal.woff2');font-weight:700;font-style:normal}
+@font-face{font-family:'JetBrains Mono';src:url('/home/claude/dedikar-midia/gerador/fonts/fontsource-jetbrains-mono-5.1.0/package/files/jetbrains-mono-latin-500-normal.woff2');font-weight:500;font-style:normal}
+@font-face{font-family:'JetBrains Mono';src:url('/home/claude/dedikar-midia/gerador/fonts/fontsource-jetbrains-mono-5.1.0/package/files/jetbrains-mono-latin-700-normal.woff2');font-weight:700;font-style:normal}*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1350px;overflow:hidden;position:relative;font-family:'DM Sans';font-variant-numeric:lining-nums}
+body.d{background:radial-gradient(110% 70% at 85% 8%,color-mix(in srgb,var(--c) 20%,#07080d) 0%,#07080d 58%);color:#f6f4ee}
+body.l{background:linear-gradient(170deg,#ffffff 0%,#EEF2F8 60%,#E6ECF5 100%);color:#0a1b3a}
+canvas{position:absolute;inset:0;opacity:.55}.glow{display:none}
+.br{position:absolute;left:80px;top:72px;display:flex;align-items:center;gap:16px;z-index:5}
+.tile{width:54px;height:54px;background:#fff;border-radius:14px;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(9,55,121,.18)}.tile img{width:46px}
+.brand{font:600 34px 'Cormorant Garamond'}.brand span{color:#38d9ec}body.l .brand span{color:#0E6BB5}
+.cnt{position:absolute;right:80px;top:86px;font:500 22px 'JetBrains Mono';letter-spacing:2px;opacity:.7;z-index:5}
+.foot{position:absolute;left:80px;right:80px;bottom:64px;display:flex;justify-content:space-between;font:500 22px 'JetBrains Mono';z-index:5}
+.foot span:last-child{color:var(--c)}body.l .foot span:last-child{color:#0E6BB5}
+.main{position:absolute;left:80px;right:80px;top:176px;bottom:130px;display:flex;flex-direction:column;gap:24px;z-index:4}
+.pil{display:flex;align-items:center;gap:22px}
+.orb{width:108px;height:108px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;
+background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.22),rgba(255,255,255,.04) 45%,rgba(10,20,40,.85) 75%);
+border:1.5px solid color-mix(in srgb,var(--c) 70%,transparent);box-shadow:0 0 50px color-mix(in srgb,var(--c) 45%,transparent),inset 0 0 26px color-mix(in srgb,var(--c) 25%,transparent)}
+body.l .orb{background:#fff;border:0;box-shadow:0 18px 40px rgba(9,55,121,.16),0 0 0 6px color-mix(in srgb,var(--c) 22%,transparent)}
+.pn small{display:block;font:500 17px 'JetBrains Mono';letter-spacing:5px;color:var(--c)}body.l .pn small{color:#0E6BB5}
+.pn b{display:block;font:600 46px/1.05 'DM Sans'}
+.vb{margin-left:auto;font:500 18px 'JetBrains Mono';letter-spacing:3px;text-transform:uppercase;padding:10px 18px;border-radius:40px;border:1px solid color-mix(in srgb,var(--c) 60%,transparent);color:var(--c);white-space:nowrap}
+body.l .vb{color:#093779;border-color:#b9c7dc;background:#fff}
+.selo{align-self:flex-start;font:700 17px 'JetBrains Mono';letter-spacing:3px;padding:9px 16px;border-radius:8px;background:var(--c);color:#07080d}
+h2{font:600 72px/1.04 'Cormorant Garamond';letter-spacing:-.8px}
+h2 i{font-style:italic;background:linear-gradient(100deg,var(--c),#7aa2ff 70%);-webkit-background-clip:text;color:transparent;padding-right:.06em}
+body.l h2{color:#093779}body.l h2 i{background:linear-gradient(100deg,#0E6BB5,var(--c2,#1fb7cf));-webkit-background-clip:text}
+p.sub{font:400 31px/1.38 'DM Sans';color:#c9cad2}body.l p.sub{color:#3a4a66}
+.vis{flex:1;position:relative;min-height:0}
+.nota{font:500 16px 'JetBrains Mono';letter-spacing:1px;opacity:.55}
+.gc{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);border-radius:22px;box-shadow:0 24px 50px rgba(0,0,0,.4),inset 3px 0 0 var(--c)}
+.gc small{display:block;font:500 16px 'JetBrains Mono';letter-spacing:2px;color:var(--c);text-transform:uppercase}
+.gc b{display:block;font:600 28px/1.2 'DM Sans';margin-top:4px}
+.gc em{font:500 17px 'JetBrains Mono';font-style:normal;margin-left:auto;padding:7px 14px;border-radius:30px;background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c);white-space:nowrap}
+h1{position:absolute;left:80px;right:80px;top:330px;font:600 118px/1 'Cormorant Garamond';letter-spacing:-2px;color:#093779}h1 i{font-style:italic;color:#0E6BB5}
+.k{position:absolute;left:80px;top:250px;font:700 22px 'JetBrains Mono';letter-spacing:5px;color:#fff;background:#093779;padding:10px 18px;border-radius:8px}</style></head><body class=l style="--c:#38D9EC">
+<div class=br><div class=tile><img src="logo.png"></div><div class=brand>Dedikar <span>IA</span></div></div><div class=k>ALERTA AO EMPRESÁRIO</div>
+<h1>Sua empresa tem 7 planilhas. <i>E nenhuma resposta.</i></h1><div class=foot><span>@dedikar.ia</span><span>Arraste →</span></div></body></html>
