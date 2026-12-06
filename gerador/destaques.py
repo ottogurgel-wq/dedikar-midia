@@ -198,7 +198,8 @@ def duv3():
 
 def duv4():
     return story(127, D, 'DÚVIDAS', '''<div style="flex:1"></div><div class=k>Faltou a sua?</div><h1>Mande a sua dúvida <i>no direct.</i></h1>
-<p class=sub>Nossa equipe responde e, se fizer sentido, marca uma apresentação de <b>15 minutos</b>.</p><div class=cta>Enviar mensagem →</div><div style="flex:1"></div>''')
+<p class=sub>Nossa equipe responde e, se fizer sentido, marca uma apresentação de <b>15 minutos</b>.</p><div class=cta>Enviar mensagem →</div>
+<p class=sub>Ou conheça as soluções em <b>dedikaria.com.br</b></p><div style="flex:1"></div>''')
 
 
 async def run(out):
