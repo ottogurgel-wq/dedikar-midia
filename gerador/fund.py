@@ -24,7 +24,7 @@ D['Fundadores'] = ('dedikar/2026-12-08-programa-fundadores', [
  slide(4, T, bloco('Oferta 2 · sistema', 'Reativa:<br><i>clientes de volta.</i>', [
    chk('Acha na carteira quem precisa voltar', 'manutenção, retorno, contrato, orçamento'),
    chk('Conversa no WhatsApp com a sua aprovação', 'e passa para a equipe o que precisa de gente'),
-   chk('R$ 197 no 1º mês · 50 vagas', 'depois R$ 297/mês; paga só quando liberar')])),
+   chk('R$ 197/mês por 12 meses · 50 vagas', 'depois R$ 297/mês; paga só quando liberar')])),
  slide(5, T, bloco('Sem letra miúda', 'O que é<br><i>cobrado à parte.</i>', [
    num(1, 'WhatsApp oficial, se você quiser', 'a Meta cobra direto da sua empresa'),
    num(2, 'Implantação fora do padrão', 'orçada antes, se for o caso'),
@@ -47,8 +47,8 @@ D['ReativaClima'] = ('dedikar/2026-12-09-reativa-climatizacao', [
    num(2, 'O cliente recebe o aviso na hora certa', 'sem ninguém precisar lembrar'),
    num(3, 'O painel mostra o que voltou', 'separando confirmado de estimativa')])),
  slide(5, T, bloco('Fundadores', 'Condição para as<br><i>50 primeiras empresas.</i>', [
-   chk('R$ 197 no 1º mês', 'depois R$ 297/mês, preço de tabela'),
-   chk('Implantação padrão isenta', 'carteira por planilha + configuração'),
+   chk('R$ 197/mês nos 12 primeiros meses', 'depois R$ 297/mês, preço de tabela'),
+   chk('Ativação padrão incluída', 'sem taxa: carteira por planilha + configuração'),
    chk('Só paga quando a conta for liberada', 'cancelamento sem multa')])),
  cta('Sua carteira <i>pode trabalhar por você.</i>', 'Escolha o dia da demonstração e veja a Reativa com a realidade da sua empresa.', 'Envie para quem cuida da agenda'),
 ])
