@@ -121,18 +121,18 @@ def s3():
 # ---------- 4 · Gestão (claro)
 def s4():
     bars = ''.join(f'<rect x="{20+i*62}" y="{170-h}" width="40" height="{h}" rx="7" fill="url(#gb)"/>' for i, h in enumerate([58, 84, 70, 106, 96, 128, 118, 150]))
-    css = """<style>.pan{position:absolute;left:20px;right:0;top:24px;background:linear-gradient(180deg,#ffffff,#EAF1FA);border-radius:28px;padding:24px 28px 20px;box-shadow:0 60px 110px rgba(0,0,0,.5),0 0 90px rgba(100,157,255,.35);transform:perspective(1500px) rotateY(-13deg) rotateX(5deg);transform-origin:right center}
-.tb{display:flex;align-items:center;gap:9px;font:500 17px 'JetBrains Mono';color:#7a8aa6;letter-spacing:1px;margin-bottom:18px}.tb i{width:11px;height:11px;border-radius:50%;background:#d5dde9}.tb span{margin-left:auto;color:#0E6BB5}
-.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.kp div{background:#F2F5F9;border-radius:16px;padding:22px 20px}
-.kp small{font:500 15px 'JetBrains Mono';letter-spacing:2px;color:#7a8aa6}.kp b{display:block;font:600 50px 'Cormorant Garamond';color:#093779;margin-top:2px}.kp u{text-decoration:none;font:600 15px 'DM Sans';color:#1a9b6c}
+    css = """<style>.pan{position:absolute;left:20px;right:0;top:24px;background:linear-gradient(180deg,#14213d,#0c1528);border:1px solid rgba(100,157,255,.45);border-radius:28px;padding:24px 28px 20px;box-shadow:0 60px 110px rgba(0,0,0,.6),0 0 90px rgba(100,157,255,.35);transform:perspective(1500px) rotateY(-13deg) rotateX(5deg);transform-origin:right center}
+.tb{display:flex;align-items:center;gap:9px;font:500 17px 'JetBrains Mono';color:#7a8aa6;letter-spacing:1px;margin-bottom:18px}.tb i{width:11px;height:11px;border-radius:50%;background:#2a3757}.tb span{margin-left:auto;color:#649DFF}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.kp div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10);border-radius:16px;padding:22px 20px}
+.kp small{font:500 15px 'JetBrains Mono';letter-spacing:2px;color:#9aa6c0}.kp b{display:block;font:600 50px 'Cormorant Garamond';color:#fff;margin-top:2px}.kp u{text-decoration:none;font:600 15px 'DM Sans';color:#43dfaf}
 </style>"""
-    return frame(4, 'ges', f'''{css}<div class=main>{cab('ges', 'm')}<h2>Menos achismo. <i>Mais controle.</i></h2>
+    return frame(4, 'ges', f'''{css}<div class=main>{cab('ges')}<h2>Menos achismo. <i>Mais controle.</i></h2>
 <p class=sub>Financeiro, caixa e indicadores em uma visão integrada do negócio.</p>
 <div class=vis><div class=pan><div class=tb><i></i><i></i><i></i>&nbsp;Painel financeiro · dezembro<span>● atualizado hoje</span></div>
-<div class=kp><div><small>ENTRADAS</small><b>R$ 48.200</b><u>▲ 12% no mês</u></div><div><small>A PAGAR</small><b>R$ 12.940</b><u style="color:#7a8aa6">7 contas</u></div><div><small>CAIXA</small><b>R$ 35.260</b><u>▲ positivo</u></div></div>
-<svg viewBox="0 0 520 190" style="width:100%;margin-top:30px"><defs><linearGradient id=gb x1=0 y1=0 x2=0 y2=1><stop offset=0 stop-color="#649DFF"/><stop offset=1 stop-color="#cfe0ff"/></linearGradient></defs>
-<path d="M0 170H520" stroke="#e1e8f2"/>{bars}<path d="M40 100L102 78 164 90 226 56 288 64 350 34 412 42 474 14" fill="none" stroke="#093779" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="474" cy="14" r="7" fill="#093779"/></svg></div></div>
-<div class=nota>Painel de demonstração com dados fictícios.</div></div>''', 'm')
+<div class=kp><div><small>ENTRADAS</small><b>R$ 48.200</b><u>▲ 12% no mês</u></div><div><small>A PAGAR</small><b>R$ 12.940</b><u style="color:#9aa6c0">7 contas</u></div><div><small>CAIXA</small><b>R$ 35.260</b><u>▲ positivo</u></div></div>
+<svg viewBox="0 0 520 190" style="width:100%;margin-top:30px"><defs><linearGradient id=gb x1=0 y1=0 x2=0 y2=1><stop offset=0 stop-color="#649DFF"/><stop offset=1 stop-color="#2a4a8a"/></linearGradient></defs>
+<path d="M0 170H520" stroke="#2a3757"/>{bars}<path d="M40 100L102 78 164 90 226 56 288 64 350 34 412 42 474 14" fill="none" stroke="#38d9ec" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="474" cy="14" r="7" fill="#38d9ec"/></svg></div></div>
+<div class=nota>Painel de demonstração com dados fictícios.</div></div>''')
 
 # ---------- 5 · Intelligence
 def s5():
@@ -179,9 +179,9 @@ def s7():
 .fc i{font:700 18px 'JetBrains Mono';font-style:normal;color:#F19EAF;letter-spacing:2px}.fc b{display:block;font:600 46px 'Cormorant Garamond';color:#fff;margin-top:6px}
 .fc span{display:block;font:400 27px/1.3 'DM Sans';color:#d9deea;margin-top:4px}.gh{position:absolute;right:-150px;bottom:-190px;opacity:.07;z-index:1}
 .pq{font:500 26px 'DM Sans';color:#e6e9f2;border-left:4px solid #F19EAF;padding-left:18px;margin-top:34px;position:relative;z-index:2}</style>"""
-    return frame(7, 'edu', f'''{css}<div class=main style="--c2:#E0768E">{cab('edu', 'm')}<h2 style="font-size:64px">O futuro da educação começa com uma <i>gestão inteligente.</i></h2>
+    return frame(7, 'edu', f'''{css}<div class=main style="--c2:#E0768E">{cab('edu')}<h2 style="font-size:64px">O futuro da educação começa com uma <i>gestão inteligente.</i></h2>
 <p class=sub>Unimos desenvolvimento pedagógico, gestão educacional e tecnologia para transformar instituições de ensino.</p>
-<div class=vis><div class=gh>{svg('edu', 'escuro', 520)}</div><div class=grid>{cards}</div><div class=pq>Para proprietários, diretores e coordenadores de instituições de ensino.</div></div></div>''', 'm')
+<div class=vis><div class=gh>{svg('edu', 'escuro', 520)}</div><div class=grid>{cards}</div><div class=pq>Para proprietários, diretores e coordenadores de instituições de ensino.</div></div></div>''')
 
 # ---------- 8 · CTA
 def s8():
@@ -201,18 +201,17 @@ def s8():
 
 
 def s5():
-    ag = ['Atendimento', 'Comercial', 'Financeiro', 'Administrativo']
-    sil = '<svg viewBox="0 0 120 150" width="176"><defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9e2ff"/><stop offset="1" stop-color="#38d9ec"/></linearGradient></defs><circle cx="60" cy="46" r="24" fill="none" stroke="url(#sg)" stroke-width="3.5"/><path d="M14 142c2-34 20-52 46-52s44 18 46 52" fill="none" stroke="url(#sg)" stroke-width="3.5" stroke-linecap="round"/><path d="M33 46a27 27 0 0 1 54 0" fill="none" stroke="#38d9ec" stroke-width="3" stroke-linecap="round"/><rect x="28" y="42" width="8" height="15" rx="4" fill="#38d9ec"/><rect x="84" y="42" width="8" height="15" rx="4" fill="#38d9ec"/><path d="M88 57c0 12-10 16-20 16" fill="none" stroke="#38d9ec" stroke-width="2.5" stroke-linecap="round"/><circle cx="66" cy="73" r="3.5" fill="#38d9ec"/></svg>'
-    rot = [16, 6, -6, -16]
-    pn = ''.join(f'<div class=hp style="transform:rotateY({r}deg) translateZ({0 if abs(r)>10 else 30}px)"><div class=hd><i></i>AGENTE · ONLINE</div>{sil}<div class=bars><u style="width:78%"></u><u style="width:54%"></u><u style="width:66%"></u></div><b>{n}</b></div>' for n, r in zip(ag, rot))
+    ag = [('clara', 'Clara', 'Atendimento', '50% 22%'), ('zoe', 'Zoe', 'Comercial', '50% 25%'), ('orion', 'Orion', 'Financeiro', '50% 22%'), ('olga', 'Olga', 'Administrativo', '50% 22%')]
+    rot = [14, 5, -5, -14]
+    pn = ''.join(f'<div class=hp style="transform:rotateY({r}deg) translateZ({0 if abs(r)>10 else 26}px)"><div class=ft style="background-image:url(ag_{k}.jpg);background-position:{pos}"><div class=hd><i></i>ONLINE</div></div><div class=lb><small>AGENTE {n.upper()}</small><b>{a}</b></div></div>' for (k, n, a, pos), r in zip(ag, rot))
     css = """<style>.sala{display:flex;gap:16px;perspective:1300px;position:relative;padding-bottom:40px}
-.hp{flex:1;border-radius:18px;padding:24px 10px 26px;text-align:center;border:1.5px solid rgba(178,154,255,.85);background:linear-gradient(180deg,rgba(178,154,255,.26),rgba(56,217,236,.07) 70%,rgba(10,20,40,.4));
-box-shadow:0 0 50px rgba(178,154,255,.45),inset 0 0 40px rgba(56,217,236,.16),0 40px 50px rgba(0,0,0,.5)}
-.hd{font:500 12px 'JetBrains Mono';letter-spacing:2px;color:#cfc3ff;margin-bottom:8px}.hd i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#43dfaf;box-shadow:0 0 10px #43dfaf;margin-right:6px}
-.bars{margin:18px 18px 20px;display:flex;flex-direction:column;gap:7px}.bars u{display:block;height:5px;border-radius:5px;background:linear-gradient(90deg,#B29AFF,#38d9ec);text-decoration:none}
-.hp b{font:600 27px 'DM Sans'}
+.hp{flex:1;border-radius:20px;overflow:hidden;border:1.5px solid rgba(178,154,255,.9);background:#0d0b1e;box-shadow:0 0 50px rgba(178,154,255,.5),0 40px 50px rgba(0,0,0,.5)}
+.ft{height:300px;background-size:185%;background-repeat:no-repeat;position:relative}
+.ft:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(178,154,255,.10) 0%,transparent 45%,#0d0b1e 100%)}
+.hd{position:absolute;left:12px;top:12px;z-index:2;font:500 12px 'JetBrains Mono';letter-spacing:2px;color:#fff;background:rgba(7,8,13,.6);padding:5px 9px;border-radius:20px}.hd i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#43dfaf;box-shadow:0 0 10px #43dfaf;margin-right:6px}
+.lb{padding:8px 10px 20px;text-align:center}.lb small{display:block;font:500 13px 'JetBrains Mono';letter-spacing:3px;color:#B29AFF}.lb b{display:block;font:600 26px 'DM Sans';margin-top:4px}
 .piso{position:absolute;left:-40px;right:-40px;bottom:-6px;height:70px;background:radial-gradient(60% 100% at 50% 0,rgba(178,154,255,.45),transparent);filter:blur(10px)}
-.mais{display:flex;gap:14px;margin-top:26px}.mais div{flex:1;display:flex;align-items:center;gap:14px;padding:26px 24px;border-radius:18px;border:1px solid rgba(178,154,255,.5);background:rgba(178,154,255,.10);font:600 25px 'DM Sans'}
+.mais{display:flex;gap:14px;margin-top:22px}.mais div{flex:1;display:flex;align-items:center;gap:14px;padding:24px 24px;border-radius:18px;border:1px solid rgba(178,154,255,.5);background:rgba(178,154,255,.10);font:600 25px 'DM Sans'}
 .mais i{width:14px;height:14px;border-radius:50%;background:#B29AFF;box-shadow:0 0 14px #B29AFF;flex-shrink:0}</style>"""
     return frame(5, 'int', f"""{css}<div class=main>{cab('int')}<h2>Imagine ter seu próprio <i>departamento de IA.</i></h2>
 <p class=sub>Agentes inteligentes e automações para transformar a rotina da sua organização.</p>
