@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset=utf-8><style>@font-face{font-family:'Cormorant Garamond';src:url('/home/claude/dedikar-midia/gerador/fonts/fontsource-cormorant-garamond-5.1.0/package/files/cormorant-garamond-latin-600-normal.woff2');font-weight:600;font-style:normal}
+@font-face{font-family:'Cormorant Garamond';src:url('/home/claude/dedikar-midia/gerador/fonts/fontsource-cormorant-garamond-5.1.0/package/files/cormorant-garamond-latin-600-italic.woff2');font-weight:600;font-style:italic}
+@font-face{font-family:'DM Sans';src:url('/home/claude/dedikar-midia/gerador/fonts/fontsource-dm-sans-5.1.0/package/files/dm-sans-latin-400-normal.woff2');font-weight:400;font-style:normal}
+@font-face{font-family:'DM Sans';src:url('/home/claude/dedikar-midia/gerador/fonts/fontsource-dm-sans-5.1.0/package/files/dm-sans-latin-500-normal.woff2');font-weight:500;font-style:normal}
+@font-face{font-family:'DM Sans';src:url('/home/claude/dedikar-midia/gerador/fonts/fontsource-dm-sans-5.1.0/package/files/dm-sans-latin-600-normal.woff2');font-weight:600;font-style:normal}
+@font-face{font-family:'DM Sans';src:url('/home/claude/dedikar-midia/gerador/fonts/fontsource-dm-sans-5.1.0/package/files/dm-sans-latin-700-normal.woff2');font-weight:700;font-style:normal}
+@font-face{font-family:'JetBrains Mono';src:url('/home/claude/dedikar-midia/gerador/fonts/fontsource-jetbrains-mono-5.1.0/package/files/jetbrains-mono-latin-500-normal.woff2');font-weight:500;font-style:normal}
+@font-face{font-family:'JetBrains Mono';src:url('/home/claude/dedikar-midia/gerador/fonts/fontsource-jetbrains-mono-5.1.0/package/files/jetbrains-mono-latin-700-normal.woff2');font-weight:700;font-style:normal}*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1080px;overflow:hidden;position:relative;background:radial-gradient(60% 60% at 50% 46%,color-mix(in srgb,#F19EAF 30%,#07080d) 0%,#07080d 72%)}
+canvas{position:absolute;inset:0;opacity:.5}
+.orb{position:absolute;left:540px;top:540px;transform:translate(-50%,-50%);width:580px;height:580px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+background:radial-gradient(circle at 35% 28%,rgba(255,255,255,.24),rgba(255,255,255,.05) 45%,#0a1428 80%);border:5px solid color-mix(in srgb,#F19EAF 78%,transparent);
+box-shadow:0 0 150px color-mix(in srgb,#F19EAF 55%,transparent),inset 0 0 80px color-mix(in srgb,#F19EAF 28%,transparent)}
+.ring{position:absolute;left:540px;top:540px;transform:translate(-50%,-50%);width:600px;height:600px;border-radius:50%;border:3px dashed rgba(56,217,236,.45)}
+i{position:absolute;width:46px;height:46px;border-radius:50%;transform:translate(-50%,-50%)}
+.core{position:absolute;left:540px;top:540px;transform:translate(-50%,-50%);width:330px;height:330px;border-radius:84px;background:linear-gradient(160deg,#fff,#dfe8f5);display:flex;align-items:center;justify-content:center;
+box-shadow:0 0 0 18px rgba(56,217,236,.14),0 0 170px rgba(56,217,236,.75)}.core img{width:268px}
+</style></head><body><canvas id=c></canvas><script>const c=document.getElementById('c');c.width=1080;c.height=1080;const x=c.getContext('2d');let s=176;const r=()=>{s=(s*16807)%2147483647;return s/2147483647};
+const p=[];for(let i=0;i<60;i++)p.push([r()*1080,r()*1080]);x.lineWidth=1;
+for(const a of p)for(const b of p){const d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(d>0&&d<190){x.strokeStyle='rgba(56,217,236,'+(.15*(1-d/190))+')';x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.stroke()}}
+for(const a of p){x.fillStyle=r()>.5?'rgba(56,217,236,.6)':'rgba(122,162,255,.5)';x.beginPath();x.arc(a[0],a[1],2.6,0,7);x.fill()}
+x.fillStyle='rgba(255,255,255,.03)';for(let i=0;i<1080;i+=36)for(let j=0;j<1080;j+=36)x.fillRect(i,j,2,2);</script><div class=orb><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="330" height="330"><path d="M24 40c-5-3-11-4-18-3V15c7-1 13 0 18 3 5-3 11-4 18-3v22c-7-1-13 0-18 3z" fill="none" stroke="#FFFFFF" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 18v22" fill="none" stroke="#FFFFFF" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 11l9-5 9 5" fill="none" stroke="#F19EAF" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"/><circle cx="15" cy="11" r="2.6" fill="#F19EAF"/><circle cx="24" cy="6" r="2.6" fill="#F19EAF"/><circle cx="33" cy="11" r="2.6" fill="#F19EAF"/></svg></div></body></html>
