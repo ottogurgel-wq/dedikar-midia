@@ -1,9 +1,9 @@
 """Sistema de símbolos do Hub Dedikar (proposta de estudo). Grade 48, traço 2.75, cantos arredondados.
 Cada símbolo: traço principal (cor base) + um elemento de destaque (cor da família)."""
 NAVY = '#0a3979'; CIANO = '#38D9EC'
-COR = {'com': '#38D9EC', 'rea': '#43DFAF', 'ges': '#649DFF', 'int': '#B29AFF', 'tra': '#F1BF79'}
-NOME = {'com': 'Dedikar Comercial', 'rea': 'Dedikar Reativa', 'ges': 'Dedikar Gestão', 'int': 'Dedikar Intelligence', 'tra': 'Transformação Inteligente'}
-ARQ = {'com': 'comercial', 'rea': 'reativa', 'ges': 'gestao', 'int': 'intelligence', 'tra': 'transformacao'}
+COR = {'com': '#38D9EC', 'rea': '#43DFAF', 'ges': '#649DFF', 'int': '#B29AFF', 'tra': '#F1BF79', 'edu': '#F19EAF'}
+NOME = {'com': 'Dedikar Comercial', 'rea': 'Dedikar Reativa', 'ges': 'Dedikar Gestão', 'int': 'Agentes e Automação', 'tra': 'Transformação Inteligente', 'edu': 'Dedikar Educação'}
+ARQ = {'com': 'comercial', 'rea': 'reativa', 'ges': 'gestao', 'int': 'agentes-automacao', 'tra': 'transformacao', 'edu': 'educacao'}
 SW = 2.75
 
 def _p(base, acc):
@@ -33,16 +33,19 @@ def corpo(k, base, acc):
         return (f'<circle cx="24" cy="24" r="17" {b}/>{ticks}'
                 f'<path d="M30.5 17.5l-4 10-9 3 4-10z" {a}/><circle cx="24" cy="24" r="1.8" fill="{acc}"/>'
                 f'<circle cx="38" cy="10" r="3" fill="{acc}"/><path d="M33.5 14.5l2.4-2.4" {a} stroke-width="2"/>')
+    if k == 'edu':   # livro aberto + rede de conhecimento
+        return (f'<path d="M24 40c-5-3-11-4-18-3V15c7-1 13 0 18 3 5-3 11-4 18-3v22c-7-1-13 0-18 3z" {b}/><path d="M24 18v22" {b}/>'
+                f'<path d="M15 11l9-5 9 5" {a}/><circle cx="15" cy="11" r="2.6" fill="{acc}"/><circle cx="24" cy="6" r="2.6" fill="{acc}"/><circle cx="33" cy="11" r="2.6" fill="{acc}"/>')
     raise KeyError(k)
 
 def svg(k, variante='claro', px=96):
     """variante: claro (marinho+cor), escuro (branco+cor), mono_marinho, mono_branco"""
     base, acc = {'claro': (NAVY, COR[k]), 'escuro': ('#FFFFFF', COR[k]), 'mono_marinho': (NAVY, NAVY), 'mono_branco': ('#FFFFFF', '#FFFFFF')}[variante]
-    if variante == 'claro' and k in ('com', 'tra'):  # ciano/dourado ficam fracos no branco: destaque um tom mais escuro
-        acc = {'com': '#13B5CB', 'tra': '#D9993F'}[k]
+    if variante == 'claro' and k in ('com', 'tra', 'edu'):  # ciano/dourado ficam fracos no branco: destaque um tom mais escuro
+        acc = {'com': '#13B5CB', 'tra': '#D9993F', 'edu': '#E0768E'}[k]
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="{px}" height="{px}">{corpo(k, base, acc)}</svg>'
 
-KEYS = ['com', 'rea', 'ges', 'int', 'tra']
+KEYS = ['com', 'rea', 'ges', 'int', 'tra', 'edu']
 
 if __name__ == '__main__':
     import pathlib, asyncio, sys
