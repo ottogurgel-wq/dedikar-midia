@@ -185,7 +185,7 @@ def duv1():
 def duv2():
     return story(109, D, 'DÚVIDAS · 1 DE 2', f'''{DCSS}<div class=k>Como funciona</div><h2>Antes de <i>começar.</i></h2>
 {qa('Como é o primeiro passo?', 'Uma apresentação de 15 minutos. A gente entende a sua necessidade e mostra a solução do Hub que resolve.')}
-{qa('Para que tipo de empresa?', 'Para quem quer vender mais, reduzir custos e ganhar tempo: serviços, comércio e instituições de ensino.')}
+{qa('Para que tipo de empresa?', 'Para todas: serviço, produto, comércio ou ensino. O que muda é por qual solução do Hub começar.')}
 {qa('É tudo um sistema só?', 'São seis soluções. Você começa pela que resolve o seu problema de hoje.')}''', 'Toque para avançar →')
 
 
