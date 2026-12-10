@@ -75,12 +75,30 @@ h1{margin-top:14px;font-size:70px;line-height:1.02;font-weight:800;letter-spacin
 .rede{position:absolute;inset:0;z-index:1;display:none}.t-claro .rede{display:block}
 .t-claro .card,.t-claro .s,.t-claro .pill{background:rgba(255,255,255,.82)}
 .t-claro .medida{background:rgba(255,255,255,.55)}
+
+.sym .sb,.marca-agua .sb{fill:none;stroke:var(--symb);stroke-width:2.75;stroke-linecap:round;stroke-linejoin:round}
+.sym .sa,.marca-agua .sa{fill:none;stroke:var(--syma);stroke-width:2.75;stroke-linecap:round;stroke-linejoin:round}
+.sym .sc,.marca-agua .sc{fill:var(--syma)}
+.t-escuro{--symb:#FFFFFF;--syma:#F19EAF}
+.t-claro{--symb:#0a3979;--syma:#E0768E}
+.marca-agua{position:absolute;right:-70px;top:120px;z-index:1;opacity:0;transform:rotate(-12deg)}
+.t-rosa{--bg:linear-gradient(155deg,#FBDDE6 0%,#FBEAF0 40%,#F4EAF6 72%,#E8E4F7 100%);--ink:#0B1F4D;--sub:#4A4F73;--card:rgba(255,255,255,.82);--line:rgba(176,64,100,.16);--chipbg:rgba(255,255,255,.82);--mark:#F7B6C6;--markink:#0B1F4D;--cta:linear-gradient(90deg,#0a3979,#6A3D8F 60%,#D9637F);--ctaink:#fff;--phone:#FFFFFF;--bubble:#F3EEF5;--bubble2:#FCE4EA;--muted:#7A6B85;--symb:#0a3979;--syma:#E0768E}
+.t-rosa .arte::before{content:"";position:absolute;right:-180px;top:-160px;width:760px;height:760px;border-radius:50%;background:radial-gradient(circle,rgba(241,158,175,.35),transparent 65%)}
+.t-rosa .arte::after{content:"";position:absolute;left:-200px;bottom:160px;width:680px;height:680px;border-radius:50%;background:radial-gradient(circle,rgba(178,154,255,.22),transparent 65%)}
+.t-rosa .grad{background:none;color:var(--markink);-webkit-background-clip:initial;background-clip:initial;box-decoration-break:clone;-webkit-box-decoration-break:clone;background-color:var(--mark);padding:0 14px;border-radius:12px}
+.t-rosa .rede{display:none}.t-rosa .rede g{stroke:#D9637F}.t-rosa .rede g:last-child{fill:#D9637F}
+.t-rosa .marca-agua{opacity:.13}
+.t-rosa .s em,.t-rosa .medida em{color:#C9506E}.t-rosa .medida{border-color:#E0768E;background:rgba(255,255,255,.55)}
+.t-rosa .bar div{background:linear-gradient(90deg,#F19EAF,#B29AFF)}
+.t-rosa .tag{color:#C9506E}
+.t-rosa .phone{border-color:#0a3979}
+.t-rosa .logo{box-shadow:0 6px 24px rgba(150,40,80,.15)}
 </style></head>
-<body class="TEMA"><div class="arte"><svg class="rede" viewBox="0 0 1080 1350"><g stroke="#1E88C8" stroke-opacity=".16" stroke-width="1.5" fill="none"><path d="M760 170 L900 250 L1040 190 M900 250 L960 380 L1080 420 M960 380 L840 470"/><path d="M0 1010 L120 1080 L60 1190 M120 1080 L250 1130"/></g><g fill="#1E88C8" fill-opacity=".28"><circle cx="760" cy="170" r="5"/><circle cx="900" cy="250" r="6"/><circle cx="1040" cy="190" r="4"/><circle cx="960" cy="380" r="5"/><circle cx="840" cy="470" r="4"/><circle cx="120" cy="1080" r="5"/><circle cx="60" cy="1190" r="4"/><circle cx="250" cy="1130" r="4"/></g></svg>
+<body class="TEMA"><div class="arte"><svg class="marca-agua" viewBox="0 0 48 48" width="400" height="400"><path d="M24 40c-5-3-11-4-18-3V15c7-1 13 0 18 3 5-3 11-4 18-3v22c-7-1-13 0-18 3z" class="sb"/><path d="M24 18v22" class="sb"/><path d="M15 11l9-5 9 5" class="sa"/><circle cx="15" cy="11" r="2.6" class="sc"/><circle cx="24" cy="6" r="2.6" class="sc"/><circle cx="33" cy="11" r="2.6" class="sc"/></svg><svg class="rede" viewBox="0 0 1080 1350"><g stroke="#1E88C8" stroke-opacity=".16" stroke-width="1.5" fill="none"><path d="M760 170 L900 250 L1040 190 M900 250 L960 380 L1080 420 M960 380 L840 470"/><path d="M0 1010 L120 1080 L60 1190 M120 1080 L250 1130"/></g><g fill="#1E88C8" fill-opacity=".28"><circle cx="760" cy="170" r="5"/><circle cx="900" cy="250" r="6"/><circle cx="1040" cy="190" r="4"/><circle cx="960" cy="380" r="5"/><circle cx="840" cy="470" r="4"/><circle cx="120" cy="1080" r="5"/><circle cx="60" cy="1190" r="4"/><circle cx="250" cy="1130" r="4"/></g></svg>
  <div class="z top">
   <div class="marca"><div class="logo"><img src="../dedikar-midia/marca/dedikar_logo_512.png"></div>
    <div class="nome">Dedikar Educação<small>PARA ESCOLAS PARTICULARES</small></div></div>
-  <div class="pill"><span class="dot"></span>ESCOLAS DE PERNAMBUCO</div>
+  <div class="pill"><svg class="sym" viewBox="0 0 48 48" width="30" height="30"><path d="M24 40c-5-3-11-4-18-3V15c7-1 13 0 18 3 5-3 11-4 18-3v22c-7-1-13 0-18 3z" class="sb"/><path d="M24 18v22" class="sb"/><path d="M15 11l9-5 9 5" class="sa"/><circle cx="15" cy="11" r="2.6" class="sc"/><circle cx="24" cy="6" r="2.6" class="sc"/><circle cx="33" cy="11" r="2.6" class="sc"/></svg>ESCOLAS DE PERNAMBUCO</div>
  </div>
  <div class="z">
   <div class="kicker">Diretora e diretor de escola particular:</div>
