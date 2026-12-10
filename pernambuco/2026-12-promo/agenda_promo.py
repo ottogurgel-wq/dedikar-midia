@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # Promoção relâmpago 10 a 20/12/2026: baixa os vídeos para /midia/ig e reprograma a agenda do Instagram.
 # Troca o feed/story de 11/12 (site 3 passos) e de 14/12 (Natal) pela promoção, move o Natal para 16/12
-# e põe 1 story por dia até 19/12. Faz backup da agenda antes. Rodar de novo não duplica nada.
+# com stories da promoção até segunda 14/12 (pedido do Otto). Faz backup da agenda antes. Rodar de novo não duplica nada.
 import json, datetime, shutil, urllib.request, os, sys
 B = '/opt/instagram-pernambuco/'; U = 'https://pernambucolocadora.com.br/midia/ig/'
 RAW = sys.argv[1]   # base raw do GitHub (commit fixo) com os vídeos
@@ -59,12 +59,12 @@ novos = [
   it(13, '10:00', 'story', 'Story última hora', 'q2_ultima_hora_916.mp4', ''),
   it(14, '11:30', 'feed',  'P3 · Últimos dias da promoção (até 20/12)', 'q3_ultimos_dias_45.mp4', L3 + REG + HT),
   it(14, '12:30', 'story', 'Story últimos dias', 'q3_ultimos_dias_916.mp4', ''),
-  it(15, '12:30', 'story', 'Story últimos dias', 'q3_ultimos_dias_916.mp4', ''),
+
   it(16, '11:30', 'feed',  '14 · Natal e Réveillon na estrada (movido de 14/12)', 'p07_natal_reveillon_45.mp4', NATAL),
-  it(16, '12:30', 'story', 'Story promoção relâmpago', 'q1_promo_relampago_916.mp4', ''),
-  it(17, '12:30', 'story', 'Story última hora', 'q2_ultima_hora_916.mp4', ''),
-  it(18, '12:30', 'story', 'Story últimos dias', 'q3_ultimos_dias_916.mp4', ''),
-  it(19, '10:00', 'story', 'Story últimos dias (véspera do fim)', 'q3_ultimos_dias_916.mp4', ''),
+
+
+
+
 ]
 agora = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:00Z')
 novos = [n for n in novos if n['publicar_em'] > agora]
