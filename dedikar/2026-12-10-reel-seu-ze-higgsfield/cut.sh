@@ -12,6 +12,6 @@ seg 5 7.93 8.96 0.55
 seg 6 8.96 10.0 0.50
 seg 7 10.0 11.2 0.30
 seg 8 11.2 15.06 0.47
-ffmpeg -nostdin -loglevel error -y -loop 1 -t 5 -i end.png -vf "fps=30,format=yuv420p,fade=in:0:12" -c:v libx264 -preset veryfast -crf 18 s9.mp4
+ffmpeg -nostdin -loglevel error -y -loop 1 -t 6.6 -i end.png -vf "fps=30,format=yuv420p,fade=in:0:12" -c:v libx264 -preset veryfast -crf 18 s9.mp4
 for i in 1 2 3 4 5 6 7 8 9; do echo "file s$i.mp4"; done > l.txt
 ffmpeg -nostdin -loglevel error -y -f concat -i l.txt -c copy base.mp4
