@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:DM;src:url(../car/fonts/fontsource-dm-sans-5.1.0/package/files/dm-sans-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:DM;src:url(../car/fonts/fontsource-dm-sans-5.1.0/package/files/dm-sans-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:DM;src:url(../car/fonts/fontsource-dm-sans-5.1.0/package/files/dm-sans-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:DM;src:url(../car/fonts/fontsource-dm-sans-5.1.0/package/files/dm-sans-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:JB;src:url(../car/fonts/fontsource-jetbrains-mono-5.1.0/package/files/jetbrains-mono-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:JB;src:url(../car/fonts/fontsource-jetbrains-mono-5.1.0/package/files/jetbrains-mono-latin-700-normal.woff2);font-weight:700}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1350px;font-family:DM,sans-serif;overflow:hidden}
+.t-escuro{--bg:#050816;--ink:#F1F5FF;--sub:#A9B4D0;--card:rgba(255,255,255,.05);--line:rgba(125,211,252,.22);--chipbg:rgba(255,255,255,.06);--mark:transparent;--markink:transparent;--cta:linear-gradient(90deg,#06B6D4,#3B82F6 55%,#8B5CF6);--ctaink:#fff;--phone:#0B1226;--bubble:#14203F;--bubble2:#0E3B4A;--muted:#7C88A8}
+.t-claro{--bg:#F5F8FD;--ink:#0B1F4D;--sub:#3D4E73;--card:#FFFFFF;--line:rgba(11,31,77,.10);--chipbg:#FFFFFF;--mark:#FFD84D;--markink:#0B1F4D;--cta:#1450E0;--ctaink:#fff;--phone:#FFFFFF;--bubble:#EEF2F9;--bubble2:#DDF6EA;--muted:#6B7A99}
+.arte{position:relative;width:1080px;height:1350px;background:var(--bg);color:var(--ink);padding:64px 64px 0;overflow:hidden}
+.t-escuro .arte::before{content:"";position:absolute;inset:-200px -200px auto auto;width:900px;height:900px;background:radial-gradient(circle,rgba(59,130,246,.30),transparent 62%)}
+.t-escuro .arte::after{content:"";position:absolute;left:-260px;bottom:120px;width:800px;height:800px;background:radial-gradient(circle,rgba(139,92,246,.22),transparent 62%)}
+.t-claro .arte::before{content:"";position:absolute;right:-180px;top:-160px;width:760px;height:760px;border-radius:50%;background:radial-gradient(circle,#D6E4FF,transparent 65%)}
+.t-claro .arte::after{content:"";position:absolute;left:-200px;bottom:160px;width:680px;height:680px;border-radius:50%;background:radial-gradient(circle,#FFF1B8,transparent 65%)}
+.z{position:relative;z-index:2}
+.top{display:flex;align-items:center;justify-content:space-between}
+.marca{display:flex;align-items:center;gap:18px}
+.logo{width:76px;height:76px;border-radius:18px;background:#fff;display:grid;place-items:center;box-shadow:0 6px 24px rgba(6,24,80,.18)}
+.logo img{width:64px;height:64px}
+.nome{font-size:34px;font-weight:800;letter-spacing:-.5px}
+.nome small{display:block;font-family:JB;font-size:15px;font-weight:500;letter-spacing:2.5px;color:var(--sub);margin-top:4px}
+.pill{font-family:JB;font-size:15px;font-weight:700;letter-spacing:2px;padding:12px 20px;border-radius:999px;border:1px solid var(--line);background:var(--chipbg);color:var(--sub);display:flex;align-items:center;gap:10px}
+.dot{width:10px;height:10px;border-radius:50%;background:#22C55E;box-shadow:0 0 0 6px rgba(34,197,94,.18)}
+.kicker{margin-top:56px;font-size:36px;font-weight:700;color:var(--sub)}
+h1{margin-top:14px;font-size:70px;line-height:1.02;font-weight:800;letter-spacing:-2.5px}
+.grad{background:linear-gradient(90deg,#22D3EE,#3B82F6 50%,#A78BFA);-webkit-background-clip:text;background-clip:text;color:transparent}
+.t-claro .grad{background:none;color:var(--markink);-webkit-background-clip:initial;background-clip:initial;box-decoration-break:clone;-webkit-box-decoration-break:clone;background-color:var(--mark);padding:0 14px;border-radius:12px}
+.lead{margin-top:26px;font-size:31px;line-height:1.38;color:var(--sub);max-width:900px}
+.lead b{color:var(--ink)}
+.palco{margin-top:48px;display:flex;gap:30px;align-items:flex-start}
+.phone{width:400px;height:470px;border-radius:44px;background:var(--phone);border:10px solid #0B1F4D;box-shadow:0 30px 60px rgba(6,24,80,.28);overflow:hidden;flex:none}
+.t-escuro .phone{border-color:#1E2A4A}
+.ph-top{background:#0B1F4D;color:#fff;padding:20px 22px 16px;display:flex;align-items:center;gap:12px}
+.av{width:46px;height:46px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.av img{width:38px}
+.ph-top b{font-size:19px;display:block}
+.ph-top span{font-size:14px;opacity:.75}
+.chat{padding:18px 16px;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:84%;padding:12px 15px;border-radius:18px;font-size:17px;line-height:1.35;color:var(--ink)}
+.msg i{display:block;font-style:normal;font-family:JB;font-size:12px;color:var(--muted);margin-top:6px;text-align:right}
+.in{background:var(--bubble);border-top-left-radius:6px}
+.out{background:var(--bubble2);align-self:flex-end;border-top-right-radius:6px}
+.tag{font-family:JB;font-size:12px;font-weight:700;letter-spacing:1.5px;color:#0E9F6E;margin-bottom:4px}
+.t-escuro .tag{color:#34D399}
+.cards{flex:1;display:flex;flex-direction:column;gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px 24px;box-shadow:0 10px 30px rgba(6,24,80,.08)}
+.lbl{font-family:JB;font-size:14px;font-weight:700;letter-spacing:2px;color:var(--muted)}
+.big{font-size:44px;font-weight:800;margin-top:6px;letter-spacing:-1px}
+.big span{font-size:22px;font-weight:500;color:var(--sub);letter-spacing:0}
+.bar{height:14px;border-radius:8px;background:var(--line);margin-top:14px;overflow:hidden}
+.bar div{height:100%;width:78%;border-radius:8px;background:linear-gradient(90deg,#22D3EE,#3B82F6)}
+.row{display:flex;align-items:center;gap:14px;font-size:21px;font-weight:700;margin-top:8px}
+.ok{width:30px;height:30px;border-radius:50%;background:#22C55E;display:grid;place-items:center;flex:none}
+.ok svg{width:18px}
+.ilus{font-family:JB;font-size:12px;color:var(--muted);letter-spacing:1px;text-align:right;margin-top:-6px}
+.sol{margin-top:40px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.s{background:var(--chipbg);border:1px solid var(--line);border-radius:18px;padding:16px 16px 18px}
+.s em{font-style:normal;font-family:JB;font-size:14px;font-weight:700;color:#3B82F6}
+.t-escuro .s em{color:#22D3EE}
+.s p{font-size:20px;font-weight:700;line-height:1.2;margin-top:6px}
+.cta{position:absolute;left:0;right:0;bottom:0;height:118px;background:var(--cta);color:var(--ctaink);display:flex;align-items:center;justify-content:space-between;padding:0 64px;z-index:3}
+.cta b{font-size:33px;font-weight:800}
+.cta span{display:block;font-size:20px;opacity:.9;margin-top:2px}
+.cta .seta{font-size:52px;font-weight:300}
+</style></head>
+<body class="TEMA"><div class="arte">
+ <div class="z top">
+  <div class="marca"><div class="logo"><img src="../dedikar-midia/marca/dedikar_logo_512.png"></div>
+   <div class="nome">Dedikar Educação<small>PARA ESCOLAS PARTICULARES</small></div></div>
+  <div class="pill"><span class="dot"></span>CARPINA E REGIÃO</div>
+ </div>
+ <div class="z">
+  <div class="kicker">Diretora e diretor de escola particular:</div>
+  <h1>Mais rematrículas e<br><span class="grad">novas matrículas em 2027.</span></h1>
+  <p class="lead">Pedagógico, comercial, marketing e <b>IA no atendimento às famílias</b>, tudo a partir de um <b>Diagnóstico 360</b>.</p>
+ </div>
+ <div class="z palco">
+  <div class="phone">
+   <div class="ph-top"><div class="av"><img src="../dedikar-midia/marca/dedikar_logo_512.png"></div><div><b>Sua escola · atendimento</b><span>online agora</span></div></div>
+   <div class="chat">
+    <div class="msg in">Boa noite! Ainda tem vaga no 3º ano para 2027?<i>22:47</i></div>
+    <div class="msg out"><div class="tag">ASSISTENTE DA ESCOLA</div>Tem sim! Posso agendar uma visita para amanhã às 9h? Já te mando a lista de material. ✓<i>22:47</i></div>
+    <div class="msg in">Pode marcar, obrigada!<i>22:48</i></div>
+    
+   </div>
+  </div>
+  <div class="cards">
+   <div class="card"><div class="lbl">REMATRÍCULA 2027</div><div class="big">142 <span>de 182 famílias</span></div><div class="bar"><div></div></div></div>
+   <div class="card"><div class="lbl">PLANEJAMENTO 2027</div>
+    <div class="row"><span class="ok"><svg viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg></span>Capacitação de professores em janeiro</div></div>
+   <div class="card"><div class="lbl">MATRÍCULAS NOVAS</div>
+    <div class="row"><span class="ok"><svg viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg></span>3 visitas agendadas hoje</div></div>
+   <div class="ilus">DADOS ILUSTRATIVOS</div>
+  </div>
+ </div>
+ <div class="z sol">
+  <div class="s"><em>01</em><p>Consultoria pedagógica</p></div>
+  <div class="s"><em>02</em><p>Comercial e rematrícula</p></div>
+  <div class="s"><em>03</em><p>Marketing e divulgação</p></div>
+  <div class="s"><em>04</em><p>IA no atendimento</p></div>
+ </div>
+ <div class="cta"><div><b>Fale com a Carolina, pedagoga</b><span>WhatsApp (81) 3197-3127 · dedikaria.com.br</span></div><div class="seta">›</div></div>
+</div></body></html>
