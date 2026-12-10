@@ -265,6 +265,20 @@ R['OG_Bonus'] = dict(voz='voz/2026-12-17_bonus_otto', topo=TOPO_OG, css=OGCSS, c
 <div class=vs><div class=on2 data-d=.2 data-m=pop><small>BEM EXPLICADO</small><b>vira referência</b></div><div data-d=1.6 data-m=pop><small>MAL EXPLICADO</small><b>vira direito</b></div></div><div class="h md" style="margin-top:80px;font-size:54px!important;color:#b9c6ee" data-d=2.6>Envie para quem decide o bônus.</div>"""),
 ], ev=[(0, 'impacto_titulo', .1, .45), (1, 'pop_card', .4, .4), (2, 'pop_card', .4, .4), (3, 'pop_card', .4, .4), (4, 'meio_bolha', 1.6, .4), (4, 'fecho_sucesso', 2.6, .4)])
 
+# ---------- Anúncio 15 s · Reativa ao vivo (convite logo no início) ----------
+R['Ad15'] = dict(voz='voz/2026-12-10_anuncio_15s_reativa', topo=topo('AO VIVO · 17/12 · 19H30'), cenas=[
+ dict(t=0, html="""<div class="k am">[ Quinta · 17/12 · 19h30 · online ]</div><div class=h data-d=0>Seus clientes antigos <i class=g>podem voltar.</i></div>
+<div class=drow style="margin-top:60px" data-d=.3><div><small>QUINTA</small><b class=am>17/12</b></div><div><small>HORÁRIO</small><b class=cy>19H30</b></div><div><small>INSCRIÇÃO</small><b class=gr>SEM CUSTO</b></div></div>"""),
+ dict(t='a gente mostra', tr='wipe', sfx='entrada_reveal', html="""<div class=k>[ Reativa ]</div><div class="h md" data-d=.1>Encontra quem está <i class=g>vencido.</i></div><div style="margin-top:44px">""" + win('carteira · leitura', '<span class=ok>● LENDO</span>',
+   row('CL', 'Clima Fácil · Joana', 'higienização do split', 'VENCIDA', 'b-co', .5) +
+   row('AC', 'Auto Center · Marcos', 'revisão dos 40 mil', 'ATRASADA', 'b-am', 1.0) +
+   row('ES', 'Estúdio Bella · Renata', 'pacote parado', 'SEM RETORNO', 'b-li', 1.5), d=.2) + NOTA + '</div>'),
+ dict(t='chama cada', tr='iris', sfx='entrada_tambor', html=phone('Clima Fácil', [
+   ('me', 'A higienização do seu split venceu em agosto. Reservo um horário para você?', '09:05 ✓✓', .1),
+   ('ele', 'Pode! Terça à tarde.', '09:31', .9)]) + '<div class=won data-d=1.6 data-m=pop><u class=pulse data-rgb="61,220,151"></u>CLIENTE VOLTOU</div>'),
+ dict(t='Toque', tr='flash', sfx='impacto_titulo', html=cta_live('QUINTA').replace('Inscreva-se · link na bio →', 'Toque em Inscrever-se →')),
+], ev=[(0, 'impacto_titulo', 0, .45), (1, 'meio_scanner', .5, .3), (2, 'meio_bolha', .9, .45), (3, 'chime_cta', 1.6, .55)])
+
 if __name__ == '__main__':
     nome = sys.argv[1]; c = R[nome]
     if len(sys.argv) > 2 and sys.argv[2] == 'previa':
