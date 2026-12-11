@@ -59,7 +59,7 @@ def resp(n, voz, passos, erro_titulo, erros, escolha=3, previa=False):
     S2=f'''<div class=k style="color:#ff7a6b">[ O erro mais comum ]</div><div class=h data-d=.1>{erro_titulo}</div>
 <div class=x data-d=.6><div>{erros[0]}</div><div>{erros[1]}</div></div>
 <div style="display:flex;align-items:flex-end;gap:10px;margin-top:40px"><div data-d=.5 data-m=up>{otto(f"r2e{n}","serio","aberto",420)}</div>
-<div class="gb card2" style="flex:1;margin-bottom:70px" data-d=3.4 data-m=pop><div class=k style="margin-bottom:12px">📌 Salva</div><b>Para quando acontecer com você.</b></div></div>'''
+<div class="gb card2" style="flex:1;margin-bottom:70px" data-d=3.4 data-m=pop><div class=k style="margin-bottom:12px">📲 Manda</div><b>Para quem já passou por isso.</b></div></div>'''
     C=[dict(t=0,html=S0,tr='fade'),dict(t=s1,html=S1,tr=['wipe','push','flip'][n%3],sfx='entrada_reveal'),dict(t=s2,html=S2,tr=['zoom','iris','wipe'][n%3],sfx='entrada_glitch')]
     EV=[(0,'impacto_titulo',.2,.4)]+[(1,'pop_card',t-s1,.45) for t in (t1,t2,t3)]+[(2,'fecho_sucesso',1.3,.3),(2,'chime_cta',3.4,.5)]
     js=JS+"\nconst _a=anim;anim=function(t){_a(t);document.querySelectorAll('.x div').forEach((el,i)=>{const L=t-TS[2]-1.2-i*.5;el.style.setProperty('--s',Math.max(0,Math.min(1,L/.4)))})};"
@@ -81,7 +81,22 @@ V_EP5=f'''<div style="display:flex;flex-direction:column;align-items:center"><di
 V_EP6='''<div class="wa2 cm"><div class=u><u></u><div>cliente_insatisfeito<small style="display:block;font:500 22px Poppins;color:#8fb8ff">comentou no seu post</small></div></div>
 <div class=st2 data-d=.6>★★☆☆☆</div><p data-d=1.0>"Pedi orçamento e levaram 3 dias pra responder. Depois ninguém retornou." 😤</p>
 <div style="display:flex;gap:14px;margin-top:22px" data-d=1.8 data-m=pop><span class="tag t-co">❤ 27 CURTIDAS</span><span class="tag t-am">12 RESPOSTAS</span></div></div>'''
+V_EP7='''<div class=wa2><div class=whd><u></u><div>Bruno · seu melhor vendedor<small>online</small></div></div><div class=bd>
+<span class="tag t-am" data-d=.6 data-m=pop>1º NO RANKING · 14 MESES</span>
+<div class=msg data-d=1.4 data-m=pop>Recebi uma proposta do concorrente. +30%. Preciso de uma resposta até sexta.</div></div></div>'''
+V_EP8='''<div class=wa2><div class=whd><u></u><div>Cliente · proposta aberta<small>online</small></div></div><div class=bd>
+<span class="tag t-co" data-d=.6 data-m=pop>ÚLTIMO DIA DO MÊS</span>
+<div class=msg data-d=1.4 data-m=pop>Fecho hoje se você me der 20% de desconto. 🤝</div></div></div>'''
+V_EP9='''<div class="wa2 metr"><div class=l>META DO MÊS · DIA 15 DE 31</div><div class=bar style="padding:0;display:block"><div class=fi style="width:100%;background:linear-gradient(90deg,#3ddc97,#38d9ec)"></div></div>
+<div style="display:flex;align-items:flex-end;gap:24px"><div class=big style="color:#3ddc97"><span data-cnt=100 data-t0=.8 data-du=1.6>0</span>%</div><span class="tag t-am" data-d=2.2 data-m=pop>BATEU NO DIA 15</span></div>
+<div class=l style="margin-top:22px;color:#b9c6ee">DEPOIS DISSO: 0 VENDAS · 😴</div></div>'''
 EPS={
+ 7:dict(ep=('voz/2026-og-oqvf-ep07','Situação real · time comercial','Seu melhor vendedor recebeu <i class=g>proposta do concorrente.</i>',V_EP7,['Cobre a proposta na hora','Deixa ir: ninguém é insubstituível','Senta, olha os números e decide com critério']),
+        resp=('voz/2026-og-oqvf-ep07-resposta-b',[('SEPARE','Emoção de um lado, números do outro','Venda, margem e custo de repor.'),('CONVERSE','Sobre futuro, não só salário','Carreira, metas e o que ele quer construir.'),('DECIDA COM REGRA','Uma regra que vale para o time','Aumento por resultado, não por ameaça.')],'Cobrir <i class=g>no desespero.</i>',['Ceder à ameaça','O time aprende o caminho'],3)),
+ 8:dict(ep=('voz/2026-og-oqvf-ep08','Situação real · negociação','O cliente pede <i class=g>20% para fechar hoje.</i>',V_EP8,['Troca o desconto por uma contrapartida','Dá o desconto: venda é venda','Segura o preço, mesmo arriscando perder']),
+        resp=('voz/2026-og-oqvf-ep08-resposta-b',[('PERGUNTE','O que ele oferece em troca','Desconto nunca sai de graça.'),('TROQUE','Por algo que vale para você','À vista, contrato maior ou indicação.'),('REGISTRE','Condição deste fechamento','Não é o novo preço.')],'Dar desconto <i class=g>sem pedir nada.</i>',['Desconto de graça','No mês seguinte, de novo'],1)),
+ 9:dict(ep=('voz/2026-og-oqvf-ep09-b','Situação real · metas','Bateu a meta no dia 15 <i class=g>e tirou o pé.</i>',V_EP9,['Deixa: a meta foi batida','Cria uma meta de superação, com prêmio','Aumenta a meta dele']),
+        resp=('voz/2026-og-oqvf-ep09-resposta',[('RECONHEÇA','Na frente do time','Meta no dia 15 merece aplauso.'),('FAIXA EXTRA','Prêmio claro até o fim do mês','Superar também é meta.'),('MULTIPLIQUE','Tempo livre ajudando quem está atrás','O time sobe junto.')],'Punir com <i class=g>meta maior.</i>',['Aumentar a meta dele','Ele segura venda'],2)),
  2:dict(ep=('voz/2026-og-oqvf-ep02-v2','Situação real · financeiro','Seu maior cliente está <i class=g>60 dias atrasado</i> e pede mais um pedido.',V_EP2,['Liga, negocia o atraso e condiciona o novo pedido','Entrega normal: é o seu maior cliente','Bloqueia tudo até ele pagar']),
         resp=('voz/2026-og-oqvf-ep02-resposta-v2',[('LIGUE VOCÊ','Ligue e entenda a causa do atraso','O dono liga, não o financeiro.'),('FORMALIZE','Acordo por escrito, com parcelas e datas','Combinado de boca some.'),('CONDICIONE','O novo pedido sai com condição','À vista, ou parcela do acordo em dia.')],'Ficar <i class=g>calado.</i>',['Medo de perder','Atraso vira hábito'],1)),
  3:dict(ep=('voz/2026-og-oqvf-ep03-v2','Situação real · metas','Dia 20. A meta do mês <i class=g>já furou.</i>',V_EP3,['Reunião de cobrança com todo mundo','Olha o funil de cada vendedor e faz um plano de 10 dias','Aceita e foca no mês que vem']),
