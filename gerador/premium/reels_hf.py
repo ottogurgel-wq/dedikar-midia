@@ -50,6 +50,23 @@ V['AvatarHF'] = dict(src='/home/claude/hf/av/slow.mp4', voz='voz/2026-12-10_avat
  dict(t='Veja', tr='flash', sfx='impacto_titulo', html=CTA_BG + cta_live('QUINTA')),
 ], ev=[(0, 'impacto_titulo', .1, .4), (0, 'meio_relogio', .4, .3), (2, 'meio_scanner', .5, .3), (3, 'pop_card', .4, .5), (4, 'meio_bolha', .3, .5), (5, 'chime_cta', 1.6, .55)])
 
+from reels_1720 import cta_diag
+V['OlgaGem'] = dict(src='/home/claude/hf/olga/foot.mp4', voz='voz/2026-12-18_olga_um_dia',
+  topo=topo2('DEDIKAR INTELLIGENCE', 'Vídeo gerado por IA · rotina ilustrativa · @dedikar.ia', '178,154,255'), cenas=[
+ dict(t=0, html="""<div class="k li" data-d=0>[ 06h30 ]</div><div class=h data-d=.1>Antes de a equipe <i class=g>chegar.</i></div>"""),
+ dict(t='ela já', tr='wipe', sfx='entrada_reveal', html="""<div class=k>[ 06h30 · caixa de entrada ]</div><div class="h md" data-d=.1>E-mails lidos. <i class=g>Agenda pronta.</i></div>
+<div style="margin-top:30px;display:flex;gap:14px;flex-wrap:wrap"><span class="badge b-co" style="font-size:24px" data-d=.4 data-m=pop>3 URGENTES</span><span class="badge b-am" style="font-size:24px" data-d=.7 data-m=pop>12 PARA DEPOIS</span><span class="badge b-gr" style="font-size:24px" data-d=1.0 data-m=pop>AGENDA DO DIA ✓</span></div>"""),
+ dict(t='Às dez', tr='push', sfx='meio_swish', html="""<div class="k am">[ 10h00 · financeiro ]</div><div class="h md" data-d=.1>Lembrou a <i class=g>cobrança.</i></div>
+<div class=won data-d=.4 data-m=pop><u class=pulse data-rgb="61,220,151"></u>AVISO ENVIADO AO FINANCEIRO</div>"""),
+ dict(t='No fim', tr='iris', sfx='entrada_tambor', html="""<div class="k gr">[ 17h30 ]</div><div class="h md" data-d=.1>O resumo do dia, <i class=g>entregue.</i></div>
+<div class=won data-d=.4 data-m=pop><u class=pulse data-rgb="61,220,151"></u>RESUMO NO WHATSAPP</div>"""),
+ dict(t='Essa é', tr='zoom', sfx='impacto_titulo', html="""<div class="k li">[ Agente de IA ]</div><div class=h data-d=.1>Essa é <i class=g>a Olga.</i></div>"""),
+ dict(t='Ela não', tr='flip', sfx='meio_swish', html="""<div class=k>[ O papel dela ]</div><div class="h md" data-d=.1>Não substitui a equipe. <i class=g>Tira o repetitivo.</i></div>"""),
+ dict(t='É isso', tr='wipe', sfx='entrada_reveal', html="""<div class="k li">[ Dedikar Intelligence ]</div><div class="h md" data-d=.1>Agentes feitos para <i class=g>a sua empresa.</i></div>
+<div style="margin-top:40px" data-d=.4><div class=pipe><div data-on=.6>E-MAIL</div><div data-on=1.0>AGENDA</div><div data-on=1.4>FINANCEIRO</div><div data-on=1.8>WHATSAPP</div></div></div>"""),
+ dict(t='Diagnóstico', tr='flash', sfx='impacto_titulo', html=CTA_BG + cta_diag('Um agente para <i class=g>a sua rotina.</i>', '[ Dedikar Intelligence ]')),
+], ev=[(0, 'impacto_titulo', .1, .4), (1, 'pop_card', .4, .3), (1, 'pop_card', .7, .3), (1, 'pop_card', 1.0, .3), (2, 'meio_bolha', .4, .45), (3, 'fecho_mensagem', .4, .45), (6, 'meio_tecla', 1.0, .3), (7, 'chime_cta', 1.2, .55)])
+
 async def frames(h, n, fr, so=None):
     async with async_playwright() as pw:
         b = await pw.chromium.launch(); pg = await b.new_page(viewport={'width': 1080, 'height': 1920})
