@@ -67,6 +67,26 @@ V['OlgaGem'] = dict(src='/home/claude/hf/olga/foot.mp4', voz='voz/2026-12-18_olg
  dict(t='Diagnóstico', tr='flash', sfx='impacto_titulo', html=CTA_BG + cta_diag('Um agente para <i class=g>a sua rotina.</i>', '[ Dedikar Intelligence ]')),
 ], ev=[(0, 'impacto_titulo', .1, .4), (1, 'pop_card', .4, .3), (1, 'pop_card', .7, .3), (1, 'pop_card', 1.0, .3), (2, 'meio_bolha', .4, .45), (3, 'fecho_mensagem', .4, .45), (6, 'meio_tecla', 1.0, .3), (7, 'chime_cta', 1.2, .55)])
 
+V['NatalDK'] = dict(src='/home/claude/hf/natal/foot_dk.mp4', voz='voz/2026-12-24_natal_dedikar',
+  topo=topo2('FELIZ NATAL', 'Vídeo gerado por IA · @dedikar.ia', '56,217,236'), cenas=[
+ dict(t=0, html="""<div class=k data-d=0>[ 2026 ]</div><div class=h data-d=.1>Tecnologia boa <i class=g>devolve tempo.</i></div>"""),
+ dict(t='Tempo para', tr='wipe', sfx='entrada_reveal', html="""<div class=k>[ Tempo para ]</div><div class="h md" data-d=.1>A equipe. O cliente. <i class=g>A família.</i></div>"""),
+ dict(t='Neste', tr='iris', sfx='meio_swish', html="""<div class=k>[ Neste Natal ]</div><div class="h md" data-d=.1>Que sobre tempo <i class=g>para o que importa.</i></div>"""),
+ dict(t='Feliz', tr='zoom', sfx='fecho_orquestra', html="""<div style="text-align:center"><div class=k data-d=0>[ Dedikar IA ]</div><div class=h style="font-size:130px!important" data-d=.1 data-m=pop>Feliz <i class=g>Natal.</i></div>
+<div class=nota style="margin-top:30px;font-size:24px" data-d=.6>dedikaria.com.br</div></div>"""),
+], ev=[(0, 'riser_suave', 0, .35), (3, 'nota_vidro', .2, .4)])
+
+from reels_1521 import OGCSS, TOPO_OG
+V['NatalOG'] = dict(src='/home/claude/hf/natal/foot_og.mp4', voz='voz/2026-12-24_natal_otto', css=OGCSS + ".nota{color:#b9c6ee!important}",
+  topo='<div class=top-shade></div>' + TOPO_OG + '<div class=rod>Avatar gerado por IA · @ottogurgel.ofc</div>', cenas=[
+ dict(t=0, html="""<div class=k data-d=0>[ Natal ]</div><div class=h data-d=.1>Um bom momento <i class=g>para agradecer.</i></div>"""),
+ dict(t='A quem', tr='wipe', sfx='entrada_reveal', html="""<div class=k>[ Obrigado ]</div><div class="h md" data-d=.1>A quem acreditou. <i class=g>A quem ficou do lado.</i></div>"""),
+ dict(t='Gestão', tr='iris', sfx='meio_swish', html="""<div class=k>[ Gestão ]</div><div class="h md" data-d=.1>Reconhecer quem faz <i class=g>o resultado.</i></div>"""),
+ dict(t='Feliz', tr='zoom', sfx='fecho_orquestra', html="""<div style="text-align:center"><div class=h style="font-size:120px!important" data-d=.1 data-m=pop>Feliz <i class=g>Natal.</i></div>
+<div class="h md" style="margin-top:20px;font-size:48px!important;color:#b9c6ee" data-d=.6>Mesa cheia e casa em paz.</div></div>"""),
+ dict(t='Obrigado', tr='flip', sfx='nota_vidro', html="""<div style="text-align:center"><div class="h md" data-d=.1>Obrigado por estar comigo <i class=g>em 2026.</i></div></div>"""),
+], ev=[(0, 'riser_suave', 0, .35), (3, 'nota_vidro', .2, .4)])
+
 async def frames(h, n, fr, so=None):
     async with async_playwright() as pw:
         b = await pw.chromium.launch(); pg = await b.new_page(viewport={'width': 1080, 'height': 1920})
@@ -80,7 +100,7 @@ def fazer(nome, previa=False):
     adur = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', mp3]))
     cenas = [{**x, 't': max(0, x['t'] if isinstance(x['t'], (int, float)) else achar(W, x['t']) - 0.2)} for x in c['cenas']]
     dur = adur + 3.0; n = int(dur * FPS)
-    h = html(cenas, W, dur, CSS + OVER, '', c['topo'])
+    h = html(cenas, W, dur, c.get('css', CSS) + OVER, '', c['topo'])
     fr = RP / ('_hfprev' if previa else '_hffr'); shutil.rmtree(fr, ignore_errors=True); fr.mkdir()
     so = [int((x['t'] + 1.6) * FPS) for x in cenas] if previa else None
     asyncio.run(frames(h, n, fr, so))
