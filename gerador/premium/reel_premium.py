@@ -139,15 +139,19 @@ def fazer(nome,voz,cenas_def,ev_extra=(),trilha=None,trilha_vol=.16,fim_extra=3.
         fr=R/'_prev'; shutil.rmtree(fr,ignore_errors=True); fr.mkdir()
         tt=[cenas[k]['t']+dt for k,dt in previa]
         asyncio.run(frames(h,dur,fr,tt)); return sorted(fr.glob('*.jpg')),cenas
-    fr=R/'_frp'; shutil.rmtree(fr,ignore_errors=True); fr.mkdir()
-    asyncio.run(frames(h,dur,fr))
+    import os
     out=R/'out'/nome; out.mkdir(parents=True,exist_ok=True); v=str(out/'_v.mp4')
-    subprocess.run(['ffmpeg','-v','error','-y','-framerate','30','-i',str(fr/'%05d.jpg'),'-c:v','libx264','-preset','veryfast','-crf','18','-pix_fmt','yuv420p',v],check=True); shutil.rmtree(fr)
+    if not (os.environ.get('REMIX') and os.path.exists(v)):
+        fr=R/'_frp'; shutil.rmtree(fr,ignore_errors=True); fr.mkdir()
+        asyncio.run(frames(h,dur,fr))
+        subprocess.run(['ffmpeg','-v','error','-y','-framerate','30','-i',str(fr/'%05d.jpg'),'-c:v','libx264','-preset','veryfast','-crf','18','-pix_fmt','yuv420p',v],check=True); shutil.rmtree(fr)
+    SFX_=os.environ.get('SFXDIR',SFX)
+    if os.environ.get('TRILHA'): trilha=os.environ['TRILHA']
     ev=[(c.get('sfx','whoosh_entrada'),c['t'],.4) for c in cenas[1:]]+[(n,cenas[k]['t']+dt,vol) for k,n,dt,vol in ev_extra]
     a=['ffmpeg','-v','error','-y','-i',v,'-i',mp3]
     base=2
     if trilha: a+=['-stream_loop','-1','-i',trilha]; base=3
-    for n,_,_ in ev: a+=['-i',SFX+n+'.mp3']
+    for n,_,_ in ev: a+=['-i',SFX_+n+'.mp3']
     f=['[1:a]volume=1.0[vz]']
     mix='[vz]'
     if trilha:

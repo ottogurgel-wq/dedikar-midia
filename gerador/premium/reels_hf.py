@@ -121,8 +121,10 @@ def fazer(nome, previa=False):
     h = html(cenas, W, dur, c.get('css', CSS) + OVER, '', c['topo'])
     fr = RP / ('_hfprev' if previa else '_hffr'); shutil.rmtree(fr, ignore_errors=True); fr.mkdir()
     so = [int((x['t'] + 1.6) * FPS) for x in cenas] if previa else None
-    asyncio.run(frames(h, n, fr, so))
+    import os
     out = RP / 'out' / nome; out.mkdir(parents=True, exist_ok=True)
+    remix = bool(os.environ.get('REMIX')) and (out / '_v.mp4').exists() and not previa
+    if not remix: asyncio.run(frames(h, n, fr, so))
     vf = f"[0:v]scale=1080:1920,fps=30,{GRADE},tpad=stop_mode=clone:stop_duration=30,trim=0:{dur},setpts=PTS-STARTPTS[b]"
     if previa:
         for i in so:
@@ -130,11 +132,12 @@ def fazer(nome, previa=False):
                             f"[0:v]scale=1080:1920,{GRADE}[b];[b][1]overlay,scale=270:-1", '-frames:v', '1', str(out / f'p{i:05d}.jpg')], check=True)
         print(sorted(out.glob('p*.jpg'))); return
     v = str(out / '_v.mp4')
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', c['src'], '-framerate', '30', '-i', str(fr / '%05d.png'), '-filter_complex', vf + ';[b][1]overlay=format=auto,format=yuv420p[v]',
-                    '-map', '[v]', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-t', str(dur), v], check=True); shutil.rmtree(fr)
+    if not remix: subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', c['src'], '-framerate', '30', '-i', str(fr / '%05d.png'), '-filter_complex', vf + ';[b][1]overlay=format=auto,format=yuv420p[v]',
+                    '-map', '[v]', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-t', str(dur), v], check=True)
+    shutil.rmtree(fr, ignore_errors=True)
     ev = [(x.get('sfx', 'whoosh_entrada'), x['t'], .4) for x in cenas[1:]] + [(s, cenas[k]['t'] + dt, vol) for k, s, dt, vol in c['ev']]
-    a = ['ffmpeg', '-v', 'error', '-y', '-i', v, '-i', mp3, '-stream_loop', '-1', '-i', TRI]
-    for s, _, _ in ev: a += ['-i', SFX + s + '.mp3']
+    a = ['ffmpeg', '-v', 'error', '-y', '-i', v, '-i', mp3, '-stream_loop', '-1', '-i', os.environ.get('TRILHA', TRI)]
+    for s, _, _ in ev: a += ['-i', os.environ.get('SFXDIR', SFX) + s + '.mp3']
     f = ['[1:a]volume=1.0[vz]', f'[2:a]volume=.16,atrim=0:{dur},afade=t=in:st=0:d=1,afade=t=out:st={dur-1.6}:d=1.6[tr]']
     f += [f'[{j+3}:a]adelay={int(t*1000)}|{int(t*1000)},volume={vol}[a{j}]' for j, (s, t, vol) in enumerate(ev)]
     f.append('[vz][tr]' + ''.join(f'[a{j}]' for j in range(len(ev))) + f'amix=inputs={len(ev)+2}:normalize=0,apad,atrim=0:{dur}[o]')
