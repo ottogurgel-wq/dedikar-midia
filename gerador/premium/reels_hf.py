@@ -87,6 +87,24 @@ V['NatalOG'] = dict(src='/home/claude/hf/natal/foot_og.mp4', voz='voz/2026-12-24
  dict(t='Obrigado', tr='flip', sfx='nota_vidro', html="""<div style="text-align:center"><div class="h md" data-d=.1>Obrigado por estar comigo <i class=g>em 2026.</i></div></div>"""),
 ], ev=[(0, 'riser_suave', 0, .35), (3, 'nota_vidro', .2, .4)])
 
+V['ViradaDK'] = dict(src='/home/claude/hf/virada/foot_dk.mp4', voz='voz/2026-12-31_virada_dedikar',
+  topo=topo2('FELIZ 2027', 'Imagem gerada por IA · @dedikar.ia', '56,217,236'), cenas=[
+ dict(t=0, html="""<div class=k data-d=0>[ 2026 ]</div><div class=h data-d=.1>O ano de <i class=g>organizar a casa.</i></div>"""),
+ dict(t='Dois mil e vinte e sete', tr='wipe', sfx='entrada_reveal', html="""<div class=k>[ 2027 ]</div><div class=h data-d=.1>O ano de crescer <i class=g>com método.</i></div>"""),
+ dict(t='Obrigado', tr='iris', sfx='meio_swish', html="""<div class=k>[ Obrigado ]</div><div class="h md" data-d=.1>A cada empresa que <i class=g>confiou na Dedikar.</i></div>"""),
+ dict(t='Feliz', tr='zoom', sfx='fecho_orquestra', html="""<div style="text-align:center"><div class=k data-d=0>[ Dedikar IA ]</div><div class=h style="font-size:120px!important" data-d=.1 data-m=pop>Feliz <i class=g>2027.</i></div>
+<div class=nota style="margin-top:30px;font-size:24px" data-d=.6>dedikaria.com.br</div></div>"""),
+], ev=[(0, 'riser_suave', 0, .35), (3, 'impacto_titulo', .1, .4)])
+V['ViradaOG'] = dict(src='/home/claude/hf/virada/foot_og.mp4', voz='voz/2026-12-31_virada_otto', css=OGCSS + ".nota{color:#b9c6ee!important}",
+  topo='<div class=top-shade></div>' + TOPO_OG + '<div class=rod>Avatar gerado por IA · @ottogurgel.ofc</div>', cenas=[
+ dict(t=0, html="""<div class=k data-d=0>[ 2026 me ensinou ]</div><div class=h data-d=.1>Constância vence <i class=g>intensidade.</i></div>"""),
+ dict(t='Que gestão', tr='wipe', sfx='entrada_reveal', html="""<div class=k>[ Gestão ]</div><div class="h md" data-d=.1>É feita nas <i class=g>semanas comuns.</i></div>"""),
+ dict(t='ninguém', tr='iris', sfx='meio_swish', html="""<div class=k>[ E ]</div><div class="h md" data-d=.1>Ninguém cresce <i class=g>sozinho.</i></div>"""),
+ dict(t='Para dois', tr='push', sfx='meio_swish', html="""<div class=k>[ Para 2027 ]</div><div class="h md" data-d=.1>Menos pressa. <i class=g>Mais método.</i></div>"""),
+ dict(t='Feliz', tr='zoom', sfx='fecho_orquestra', html="""<div style="text-align:center"><div class=h style="font-size:120px!important" data-d=.1 data-m=pop>Feliz <i class=g>2027.</i></div>
+<div class="h md" style="margin-top:20px;font-size:48px!important;color:#b9c6ee" data-d=.6>Obrigado por estar comigo.</div></div>"""),
+], ev=[(0, 'riser_suave', 0, .35), (4, 'impacto_titulo', .1, .4)])
+
 async def frames(h, n, fr, so=None):
     async with async_playwright() as pw:
         b = await pw.chromium.launch(); pg = await b.new_page(viewport={'width': 1080, 'height': 1920})
