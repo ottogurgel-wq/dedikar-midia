@@ -102,7 +102,17 @@ V_EP12='''<div class=wa2><div class=whd><u></u><div>Cliente · pedido grande<sma
 V_EP13='''<div class="wa2 metr"><div class=l>DESCONTO MÁXIMO PERMITIDO: 10%</div><div class=bar style="padding:0;display:block"><div class=fi style="width:100%;background:linear-gradient(90deg,#ffb547,#ff7a6b)"></div></div>
 <div style="display:flex;align-items:flex-end;gap:24px"><div class=big style="color:#ff7a6b"><span data-cnt=25 data-t0=.8 data-du=1.4>0</span>%</div><span class="tag t-co" data-d=2.2 data-m=pop>DESCONTO DADO · 31/12</span></div>
 <div class=l style="margin-top:22px;color:#b9c6ee">META DO ANO: BATIDA ✓</div></div>'''
+V_EP14='''<div class=wa2><div class=whd><u></u><div>Rafael · vendedor<small>online</small></div></div><div class=bd>
+<span class="tag t-am" data-d=.6 data-m=pop>PRIMEIRO DIA ÚTIL · 08:00</span>
+<div class=msg data-d=1.4 data-m=pop>Perdi a hora 😅 Chego lá pelas 10.</div>
+<span class="tag t-co" data-d=2.2 data-m=pop>SEM AVISO ANTES</span></div></div>'''
+V_EP15='''<div class=wa2><div class=whd><u></u><div>Seu principal fornecedor<small>online</small></div></div><div class=bd>
+<span class="tag t-co" data-d=.6 data-m=pop>A PARTIR DE 01/02</span>
+<div class=msg data-d=1.4 data-m=pop>Informamos reajuste de 18% em toda a tabela.</div></div></div>'''
 EPS={
+ 14:dict(ep=('voz/2026-og-oqvf-ep14','Situação real · gestão de pessoas','Primeiro dia útil. <i class=g>Vendedor atrasado, sem avisar.</i>',V_EP14,['Advertência formal, na hora','Conversa em particular e combina a regra','Deixa passar: é começo de ano']),
+        resp=('voz/2026-og-oqvf-ep14-resposta',[('CONVERSE','Em particular, no mesmo dia','Sem bronca na frente do time.'),('ENTENDA','Deslize ou padrão?','Uma vez acontece. Toda semana, não.'),('COMBINE','A regra que vale para todos','Atrasou, avisa antes. Por escrito.')],'Deixar passar <i class=g>no primeiro dia.</i>',['O primeiro dia ensina','O time inteiro viu'],2)),
+ 15:dict(ep=('voz/2026-og-oqvf-ep15','Situação real · compras','Fornecedor avisa: <i class=g>reajuste de 18%.</i>',V_EP15,['Repassa tudo para o cliente','Absorve: não dá para perder cliente','Negocia, cota outro e repassa só uma parte'])),
  7:dict(ep=('voz/2026-og-oqvf-ep07','Situação real · time comercial','Seu melhor vendedor recebeu <i class=g>proposta do concorrente.</i>',V_EP7,['Cobre a proposta na hora','Deixa ir: ninguém é insubstituível','Senta, olha os números e decide com critério']),
         resp=('voz/2026-og-oqvf-ep07-resposta-b',[('SEPARE','Emoção de um lado, números do outro','Venda, margem e custo de repor.'),('CONVERSE','Sobre futuro, não só salário','Carreira, metas e o que ele quer construir.'),('DECIDA COM REGRA','Uma regra que vale para o time','Aumento por resultado, não por ameaça.')],'Cobrir <i class=g>no desespero.</i>',['Ceder à ameaça','O time aprende o caminho'],3)),
  8:dict(ep=('voz/2026-og-oqvf-ep08','Situação real · negociação','O cliente pede <i class=g>20% para fechar hoje.</i>',V_EP8,['Troca o desconto por uma contrapartida','Dá o desconto: venda é venda','Segura o preço, mesmo arriscando perder']),
