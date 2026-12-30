@@ -1,9 +1,9 @@
 """Sistema de símbolos do Hub Dedikar (proposta de estudo). Grade 48, traço 2.75, cantos arredondados.
 Cada símbolo: traço principal (cor base) + um elemento de destaque (cor da família)."""
 NAVY = '#0a3979'; CIANO = '#38D9EC'
-COR = {'com': '#38D9EC', 'rea': '#43DFAF', 'ges': '#649DFF', 'int': '#B29AFF', 'tra': '#F1BF79', 'edu': '#F19EAF'}
-NOME = {'com': 'Dedikar Comercial', 'rea': 'Dedikar Reativa', 'ges': 'Dedikar Gestão', 'int': 'Dedikar Intelligence', 'tra': 'Transformação Inteligente', 'edu': 'Dedikar Educação'}
-ARQ = {'com': 'comercial', 'rea': 'reativa', 'ges': 'gestao', 'int': 'intelligence', 'tra': 'transformacao', 'edu': 'educacao'}
+COR = {'com': '#38D9EC', 'rea': '#43DFAF', 'ges': '#649DFF', 'int': '#B29AFF', 'tra': '#F1BF79', 'edu': '#F19EAF', 'foo': '#FF8A4C'}
+NOME = {'com': 'Dedikar Comercial', 'rea': 'Dedikar Reativa', 'ges': 'Dedikar Gestão', 'int': 'Dedikar Intelligence', 'tra': 'Transformação Inteligente', 'edu': 'Dedikar Educação', 'foo': 'Dedikar Food'}
+ARQ = {'com': 'comercial', 'rea': 'reativa', 'ges': 'gestao', 'int': 'intelligence', 'tra': 'transformacao', 'edu': 'educacao', 'foo': 'food'}
 SW = 2.75
 
 def _p(base, acc):
@@ -36,6 +36,9 @@ def corpo(k, base, acc):
     if k == 'edu':   # livro aberto + rede de conhecimento
         return (f'<path d="M24 40c-5-3-11-4-18-3V15c7-1 13 0 18 3 5-3 11-4 18-3v22c-7-1-13 0-18 3z" {b}/><path d="M24 18v22" {b}/>'
                 f'<path d="M15 11l9-5 9 5" {a}/><circle cx="15" cy="11" r="2.6" fill="{acc}"/><circle cx="24" cy="6" r="2.6" fill="{acc}"/><circle cx="33" cy="11" r="2.6" fill="{acc}"/>')
+    if k == 'foo':   # tampa de servir (a loja) + linha de resultado (a gestão)
+        return (f'<path d="M7 34a17 19 0 0 1 34 0z" {b}/><path d="M4 41h40" {b}/>'
+                f'<path d="M15.5 28.5l4.5-4.5 4 3 6-6" {a}/><path d="M26 21h4v4" {a}/><circle cx="24" cy="9.4" r="3" fill="{acc}"/>')
     raise KeyError(k)
 
 def svg(k, variante='claro', px=96):
@@ -43,9 +46,11 @@ def svg(k, variante='claro', px=96):
     base, acc = {'claro': (NAVY, COR[k]), 'escuro': ('#FFFFFF', COR[k]), 'mono_marinho': (NAVY, NAVY), 'mono_branco': ('#FFFFFF', '#FFFFFF')}[variante]
     if variante == 'claro' and k in ('com', 'tra', 'edu'):  # ciano/dourado ficam fracos no branco: destaque um tom mais escuro
         acc = {'com': '#13B5CB', 'tra': '#D9993F', 'edu': '#E0768E'}[k]
+    if variante == 'claro' and k == 'foo': acc = '#E86A2A'
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="{px}" height="{px}">{corpo(k, base, acc)}</svg>'
 
 KEYS = ['com', 'rea', 'ges', 'int', 'tra', 'edu']
+KEYS7 = KEYS + ['foo']  # Dedikar Food entrou no Hub em 04/01/2027
 
 if __name__ == '__main__':
     import pathlib, asyncio, sys
@@ -54,7 +59,7 @@ if __name__ == '__main__':
     async def run():
         async with async_playwright() as pw:
             b = await pw.chromium.launch(); pg = await b.new_page(viewport={'width': 512, 'height': 512})
-            for k in KEYS:
+            for k in (sys.argv[2:] or KEYS7):
                 for v in ('claro', 'escuro', 'mono_marinho', 'mono_branco'):
                     s = svg(k, v, 512); (out/f'{ARQ[k]}_{v}.svg').write_text(s)
                     await pg.set_content(f'<html><body style="margin:0;background:transparent">{s}</body></html>')
