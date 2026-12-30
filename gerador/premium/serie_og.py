@@ -5,6 +5,8 @@ from reel_narrado import palavras
 from personagens_og import otto, rafa, pessoa
 from og_oqvf import OG_CSS, JS, TRILHA
 from og_oqvf_resp01 import CSS2
+import os
+TRILHA=os.environ.get('TRILHA_OG',TRILHA)
 M='/home/claude/dedikar-midia/'
 CSS3=CSS2+"""
 .wa2{border-radius:30px;overflow:hidden;background:#0b1430;border:1px solid rgba(143,184,255,.25);box-shadow:0 30px 90px rgba(0,0,0,.5)}
@@ -109,10 +111,21 @@ V_EP14='''<div class=wa2><div class=whd><u></u><div>Rafael · vendedor<small>onl
 V_EP15='''<div class=wa2><div class=whd><u></u><div>Seu principal fornecedor<small>online</small></div></div><div class=bd>
 <span class="tag t-co" data-d=.6 data-m=pop>A PARTIR DE 01/02</span>
 <div class=msg data-d=1.4 data-m=pop>Informamos reajuste de 18% em toda a tabela.</div></div></div>'''
+V_EP16='''<div class=wa2><div class=whd><u></u><div>Marcos · seu melhor vendedor<small>online</small></div></div><div class=bd>
+<span class="tag t-am" data-d=.6 data-m=pop>1º EM VENDAS · NUNCA LIDEROU</span>
+<div class=msg data-d=1.4 data-m=pop>Quero crescer aqui. Quando eu viro gerente? 🚀</div></div></div>'''
+V_EP17='''<div class=wa2><div class=whd><u></u><div>Cliente · orçamento enviado<small>visto por último há 10 dias</small></div></div><div class=bd>
+<div class=msg style="align-self:flex-end;background:#1d4fa8;border-radius:24px 24px 6px 24px" data-d=.6 data-m=pop>Segue o orçamento. Qualquer dúvida, estou aqui! ✓✓</div>
+<span class="tag t-co" data-d=1.6 data-m=pop>VISUALIZOU · 10 DIAS SEM RESPOSTA</span></div></div>'''
 EPS={
+ 16:dict(ep=('voz/2027-og-oqvf-ep16','Situação real · liderança','Seu melhor vendedor <i class=g>quer virar gerente.</i>',V_EP16,['Teste de 60 dias, com critério combinado','Promove na hora: ele merece','Nega, para não perder o vendedor']),
+        resp=('voz/2027-og-oqvf-ep16-resposta',[('COMBINE','O critério antes de começar','O que ele precisa mostrar em 60 dias.'),('DÊ DUAS PESSOAS','Para ele desenvolver','Liderar é fazer o outro crescer.'),('DECIDA','Na data marcada','Deu certo, promova. Não deu, sem perder a moral.')],'Promover <i class=g>como prêmio.</i>',['Perde o vendedor','Ganha chefe despreparado'],1)),
+ 17:dict(ep=('voz/2027-og-oqvf-ep17','Situação real · vendas','O cliente viu o orçamento <i class=g>e sumiu.</i>',V_EP17,['Manda um desconto para reanimar','Liga, pergunta o motivo e combina uma data','Espera ele responder']),
+        resp=('voz/2027-og-oqvf-ep17-resposta',[('LIGUE','Não mande outra mensagem','Pela voz você descobre em um minuto.'),('PERGUNTE','O motivo, sem pressionar','Preço, prazo ou outra pessoa decide?'),('COMBINE','Uma data para a resposta','Sim ou não, com dia marcado.')],'Baixar o preço <i class=g>antes da hora.</i>',['Desconto no escuro','Nem sempre é preço'],2)),
  14:dict(ep=('voz/2026-og-oqvf-ep14','Situação real · gestão de pessoas','Primeiro dia útil. <i class=g>Vendedor atrasado, sem avisar.</i>',V_EP14,['Advertência formal, na hora','Conversa em particular e combina a regra','Deixa passar: é começo de ano']),
         resp=('voz/2026-og-oqvf-ep14-resposta',[('CONVERSE','Em particular, no mesmo dia','Sem bronca na frente do time.'),('ENTENDA','Deslize ou padrão?','Uma vez acontece. Toda semana, não.'),('COMBINE','A regra que vale para todos','Atrasou, avisa antes. Por escrito.')],'Deixar passar <i class=g>no primeiro dia.</i>',['O primeiro dia ensina','O time inteiro viu'],2)),
- 15:dict(ep=('voz/2026-og-oqvf-ep15','Situação real · compras','Fornecedor avisa: <i class=g>reajuste de 18%.</i>',V_EP15,['Repassa tudo para o cliente','Absorve: não dá para perder cliente','Negocia, cota outro e repassa só uma parte'])),
+ 15:dict(ep=('voz/2026-og-oqvf-ep15','Situação real · compras','Fornecedor avisa: <i class=g>reajuste de 18%.</i>',V_EP15,['Repassa tudo para o cliente','Absorve: não dá para perder cliente','Negocia, cota outro e repassa só uma parte']),
+        resp=('voz/2027-og-oqvf-ep15-resposta',[('NEGOCIE','Antes de aceitar','Motivo, prazo e condição por volume ou à vista.'),('COTE','Pelo menos mais dois','Negocie com número na mão.'),('REPASSE','Só uma parte','E avise o cliente antes de o preço mudar.')],'Aceitar <i class=g>calado.</i>',['Não negociar','A margem some'],3)),
  7:dict(ep=('voz/2026-og-oqvf-ep07','Situação real · time comercial','Seu melhor vendedor recebeu <i class=g>proposta do concorrente.</i>',V_EP7,['Cobre a proposta na hora','Deixa ir: ninguém é insubstituível','Senta, olha os números e decide com critério']),
         resp=('voz/2026-og-oqvf-ep07-resposta-b',[('SEPARE','Emoção de um lado, números do outro','Venda, margem e custo de repor.'),('CONVERSE','Sobre futuro, não só salário','Carreira, metas e o que ele quer construir.'),('DECIDA COM REGRA','Uma regra que vale para o time','Aumento por resultado, não por ameaça.')],'Cobrir <i class=g>no desespero.</i>',['Ceder à ameaça','O time aprende o caminho'],3)),
  8:dict(ep=('voz/2026-og-oqvf-ep08','Situação real · negociação','O cliente pede <i class=g>20% para fechar hoje.</i>',V_EP8,['Troca o desconto por uma contrapartida','Dá o desconto: venda é venda','Segura o preço, mesmo arriscando perder']),
